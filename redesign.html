@@ -3,179 +3,271 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.classList.add('js');try{if(localStorage.getItem('bv-inverted')==='1')document.documentElement.classList.add('inverted');if(sessionStorage.getItem('bv-loaded'))document.documentElement.classList.add('loaded')}catch(e){}</script>
   <title>Ben Vissarut</title>
-  <meta name="description" content="Ben Vissarut Promkaew builds programming languages, compilers and the APIs around them. From Bangkok to Toronto." />
+  <meta name="description" content="Ben Vissarut Promkaew builds programming languages, compilers and the APIs around them. Toronto." />
   <meta property="og:title" content="Ben Vissarut" />
   <meta property="og:description" content="I build programming languages, compilers and the APIs around them." />
   <meta property="og:url" content="https://bennnnto.me" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css" />
   <style>
-    /* First screen: pictograms of the journey + the traveller, then the name as a sign */
-    .board { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px clamp(24px, 5vw, 72px); align-items: center; padding-block: clamp(24px, 4vw, 44px) 0; }
-    .story { max-width: 560px; }
-    .story { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 3vw, 36px) clamp(14px, 3vw, 40px); list-style: none; }
-    .story li { aspect-ratio: 1; position: relative; cursor: default; }
-    .story li .pic { transition: transform .35s var(--ease); }
-    .story li:hover .pic, .story li:focus-visible .pic { transform: translateY(-4px); }
-    .story li:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; background: var(--sign); }
-    .where { margin-top: 18px; min-height: 2.6em; font-weight: 700; text-transform: uppercase; font-size: .9rem; line-height: 1.3; }
-    .where b { background: var(--sign); padding: 1px 4px; font-weight: 900; }
-    .traveller { width: 100%; max-width: 300px; justify-self: end; }
-    .traveller svg { width: 100%; height: auto; overflow: visible; }
-    .traveller .pic { stroke-width: 11; }
-    .leg-a, .leg-b, .arm-a { transform-box: view-box; }
-    @media (prefers-reduced-motion: no-preference) {
-      .leg-a { transform-origin: 84px 130px; animation: swing 1.6s ease-in-out infinite; }
-      .leg-b { transform-origin: 84px 130px; animation: swing 1.6s ease-in-out infinite reverse; }
-      .arm-a { transform-origin: 89px 68px; animation: swing 1.6s ease-in-out infinite reverse; }
-      .case  { animation: bob 0.8s ease-in-out infinite; }
+    /* Loader: "Code is read token by token" */
+    .loader { position: fixed; inset: 0; z-index: 50; background: var(--top); display: grid; grid-template-rows: 1fr auto; padding: 0 16px 16px; transition: transform .9s var(--ease); }
+    .loader .line { align-self: center; display: grid; grid-template-columns: 2fr repeat(3, 1fr); font-size: clamp(15px, 1.6vw, 22px); }
+    .loader .line span { opacity: 0; animation: fade .5s var(--ease) forwards; }
+    .loader .line span:nth-child(2) { animation-delay: .25s; } .loader .line span:nth-child(3) { animation-delay: .45s; } .loader .line span:nth-child(4) { animation-delay: .65s; }
+    .loader .foot { display: grid; grid-template-columns: 2fr repeat(3, 1fr); font-size: 11px; line-height: 1.3; }
+    .loader.done { transform: translateY(-100%); }
+    .loaded .loader, :root:not(.js) .loader { display: none; }
+    @keyframes fade { to { opacity: 1; } }
+
+    /* Hero */
+    .hero { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 1fr auto; padding: 44px 16px 48px; }
+    .hero .hair-v:nth-of-type(1) { left: 25%; } .hero .hair-v:nth-of-type(2) { left: 50%; }
+    .hero h1 { grid-column: 1 / 3; align-self: center; justify-self: end; text-align: right; font-size: clamp(3.4rem, 11vw, 10.5rem); padding-right: .04em; }
+    .hero h1 span { display: block; }
+    .hero .intro { grid-column: 3 / 5; align-self: center; padding-left: 16px; max-width: 26em; font-size: clamp(15px, 1.35vw, 19px); }
+    .hero .meta { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 12px; font-size: 11px; }
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero h1 { grid-column: 1; justify-self: start; text-align: left; align-self: end; }
+      .hero .intro { grid-column: 1; padding: 24px 0 0; align-self: start; }
     }
-    @keyframes swing { 0%, 100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } }
-    @keyframes bob { 50% { transform: translateY(3px); } }
 
-    .name { padding-block: clamp(20px, 4vw, 44px) clamp(24px, 4vw, 40px); }
-    .name .rubber { font-size: clamp(2.4rem, 13vw, 11rem); }
-    .name .line { display: block; white-space: nowrap; }
-    .name .row1 { display: flex; align-items: flex-end; gap: clamp(16px, 3vw, 40px); }
-    .name .row1 .caption-text { padding-bottom: .55em; letter-spacing: .01em; word-spacing: .05em; line-height: 1.15; font-variation-settings: "wdth" 100; font-weight: 800; }
+    /* The token field: words of Ben's world floating in 3D, turned by scrolling */
+    .field { position: relative; height: 320vh; background: #0E0E0E; color: #F2F2F0; }
+    .field .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+    .field canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .field .stack { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: left; font-weight: 500; letter-spacing: -0.05em; line-height: .9; font-size: clamp(2.6rem, 6vw, 5.4rem); pointer-events: none; }
+    .field .stack span { display: block; }
+    .field .stack span:nth-child(2) { color: #8F8F8C; margin: -.42em 0 0 .9em; }
+    .field .stack span:nth-child(3) { color: #5E5E5B; margin-top: -.42em; }
+    .field .note { position: absolute; left: 16px; bottom: 44px; font-size: 11px; color: #9A9A97; max-width: 22em; }
 
-    /* Sign row: where to go next */
-    .signs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
-    .sign { display: flex; align-items: center; gap: 14px; padding: 18px 16px; font-weight: 900; text-transform: uppercase; font-size: clamp(1rem, 1.7vw, 1.3rem); line-height: 1; border-right: 3px solid var(--ink); transition: background .2s; }
-    .sign:last-child { border-right: 0; }
-    .sign .ico { width: clamp(34px, 4vw, 48px); height: clamp(34px, 4vw, 48px); flex-shrink: 0; }
-    .sign .go { width: 26px; height: 26px; margin-left: auto; flex-shrink: 0; transition: transform .3s var(--ease); }
-    .sign:hover { background: var(--sign); }
-    .sign:hover .go { transform: translateX(4px); }
+    /* Path: where the precision came from */
+    .path { padding: 96px 16px 88px; display: block; min-height: auto; }
+    .path h2, .work h2, .contact h2 { font-size: 12px; font-weight: 500; margin-bottom: 40px; }
+    .rows { list-style: none; border-top: 1px solid var(--hair); }
+    .rows li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 8px 16px; padding: 18px 0 16px; border-bottom: 1px solid var(--hair); overflow: hidden; }
+    .rows .when { font-size: 12px; padding-top: .7em; }
+    .rows .what { font-size: clamp(1.7rem, 4.4vw, 3.8rem); font-weight: 500; letter-spacing: -0.05em; line-height: .95; }
+    .rows .what small { display: block; margin-top: 8px; font-size: 13px; letter-spacing: 0; line-height: 1.4; font-weight: 400; color: var(--soft); }
+    .js .rows .what { transform: translateY(105%); transition: transform 1s var(--ease); }
+    .js .rows li.in .what { transform: none; }
+    @media (max-width: 560px) { .rows li { grid-template-columns: 1fr; } .rows .when { padding-top: 0; } }
 
-    /* Contact: a directory board */
-    .contact { padding-block: clamp(64px, 10vw, 120px); }
-    .contact h2 { font-size: clamp(2.6rem, 8vw, 6.5rem); font-weight: 900; text-transform: uppercase; line-height: .88; letter-spacing: -0.02em; font-variation-settings: "wdth" 112; }
-    .contact .lede { margin-top: 16px; max-width: 34em; font-size: 1.15rem; }
-    .dir { list-style: none; margin-top: 36px; border-top: 3px solid var(--ink); }
-    .dir li { border-bottom: 3px solid var(--ink); }
-    .dir a, .dir .row { display: grid; grid-template-columns: 52px minmax(0, 12rem) minmax(0, 1fr) 30px; gap: 18px; align-items: center; padding: 16px 8px; transition: background .2s; }
-    .dir .ico { width: 44px; height: 44px; }
-    .dir .k { font-weight: 900; text-transform: uppercase; font-size: 1.05rem; }
-    .dir .v { font-weight: 500; font-size: clamp(1.05rem, 2.2vw, 1.5rem); overflow-wrap: anywhere; }
-    .dir .go { width: 28px; height: 28px; transition: transform .3s var(--ease); }
-    .dir a:hover { background: var(--sign); }
-    .dir a:hover .go { transform: translate(3px, -3px); }
-    .copy { margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; padding: 12px 18px; border: 3px solid var(--ink); font-weight: 900; text-transform: uppercase; font-size: .9rem; transition: background .2s; }
-    .copy:hover { background: var(--sign); }
+    /* Work: the way into the projects page */
+    .work { padding: 88px 16px; min-height: auto; }
+    .to-projects { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 16px; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); padding: 24px 0; }
+    .to-projects .big { font-size: clamp(3.4rem, 12vw, 11rem); transition: letter-spacing .6s var(--ease); }
+    .to-projects:hover .big { letter-spacing: -0.04em; }
+    .to-projects .big sup { font-size: .14em; letter-spacing: 0; vertical-align: top; margin-left: .2em; }
+    .to-projects .names { grid-column: 1 / -1; font-size: 12px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+    .to-projects .go { font-size: 12px; padding-bottom: 1.2em; position: relative; }
+    .to-projects .go::after { content: ''; position: absolute; left: 0; right: 0; bottom: .8em; height: 1px; background: var(--ink); transform: scaleX(.3); transform-origin: left; transition: transform .5s var(--ease); }
+    .to-projects:hover .go::after { transform: scaleX(1); }
 
-    @media (max-width: 860px) {
-      .board { grid-template-columns: minmax(0, 1fr) minmax(0, 150px); }
-      .signs { grid-template-columns: 1fr 1fr; }
-      .sign:nth-child(2) { border-right: 0; }
-      .sign:nth-child(-n+2) { border-bottom: 3px solid var(--ink); }
-    }
-    @media (max-width: 420px) { .sign .go { display: none; } .sign { gap: 10px; padding: 14px 12px; } }
-    @media (max-width: 560px) {
-      .board { grid-template-columns: 1fr; }
-      .traveller { justify-self: start; max-width: 140px; order: -1; }
-      .story { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .name .row1 { flex-direction: column; align-items: flex-start; gap: 10px; }
-      .name .row1 .caption-text { order: 2; padding: 0; }
-      .dir a, .dir .row { grid-template-columns: 40px minmax(0, 1fr) 24px; gap: 4px 14px; }
-      .dir .ico { width: 36px; height: 36px; grid-row: span 2; }
-      .dir .v { grid-column: 2; }
-      .dir .go { grid-row: 1 / span 2; grid-column: 3; }
-    }
+    /* Contact */
+    .contact { padding: 88px 16px 96px; min-height: auto; }
+    .email { display: inline-block; font-size: clamp(1.8rem, 6.4vw, 6rem); font-weight: 500; letter-spacing: -0.055em; line-height: 1; overflow-wrap: anywhere; background: linear-gradient(var(--ink), var(--ink)) 0 100% / 0 1px no-repeat; padding-bottom: 6px; transition: background-size .6s var(--ease); }
+    .email:hover { background-size: 100% 1px; }
+    .contact .links { margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; font-size: 12px; list-style: none; }
+    .contact .links li { border-left: 1px solid var(--ink); padding: 0 0 0 8px; }
+    .contact .links span { display: block; color: var(--soft); }
+    .contact .links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .contact button { margin-top: 18px; font-size: 12px; text-decoration: underline; text-underline-offset: 3px; }
+    @media (max-width: 640px) { .contact .links { grid-template-columns: 1fr 1fr; } }
   </style>
 </head>
 <body>
-  <header class="wrap top">
-    <a class="me" href="redesign.html" aria-label="Ben Vissarut, home"><span class="ico" data-icon="braces"></span>Ben Vissarut</a>
-    <nav aria-label="Main">
-      <a href="projects.html"><span class="ico" data-icon="braces"></span>Projects</a>
-      <a href="#contact"><span class="ico" data-icon="mail"></span>Contact</a>
-    </nav>
-  </header>
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="line"><span>Code is read</span><span>token</span><span>by</span><span>token</span></div>
+    <div class="foot"><span>Ben Vissarut builds programming languages,<br>compilers and the APIs around them.</span><span></span><span>Loading <b id="pct">0%</b></span><span></span></div>
+  </div>
+
+  <nav class="nav" aria-label="Main">
+    <a class="mark" href="redesign.html" aria-label="Ben Vissarut, home">BV</a>
+    <a href="projects.html">Projects</a>
+    <a href="#path">Path</a>
+    <a href="#contact">Contact</a>
+    <a class="wide" href="https://github.com/bennnto" target="_blank" rel="noopener">GitHub</a>
+    <a class="wide" href="https://www.linkedin.com/in/vissarutp/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="resume.pdf" download>Resume</a>
+  </nav>
 
   <main>
-    <section class="wrap board" aria-label="Where I've been">
-      <div>
-        <ul class="story" id="story">
-          <li tabindex="0" data-icon="plane" data-delay="0.05" data-where="Cabin mechanic" data-detail="Bangkok Airways, 2018 to 2020"></li>
-          <li tabindex="0" data-icon="card" data-delay="0.15" data-where="KYC and new accounts" data-detail="Bitkub and American Express, 2021 to 2023"></li>
-          <li tabindex="0" data-icon="temple" data-delay="0.25" data-where="Bangkok" data-detail="Where I grew up and started working"></li>
-          <li tabindex="0" data-icon="bowl" data-delay="0.35" data-where="Kitchen caller" data-detail="Silom Thai Bistro, Toronto, 2023 to 2025"></li>
-          <li tabindex="0" data-icon="tower" data-delay="0.45" data-where="Toronto" data-detail="Where I live now"></li>
-          <li tabindex="0" data-icon="laptop" data-delay="0.55" data-where="Computer Programming" data-detail="George Brown College, Toronto"></li>
-          <li tabindex="0" data-icon="braces" data-delay="0.65" data-where="Languages and compilers" data-detail="CPile, Stkt and GAFF"></li>
-          <li tabindex="0" data-icon="plug" data-delay="0.75" data-where="APIs" data-detail="FastAPI and Django backends"></li>
-        </ul>
-        <p class="where" id="where" aria-live="polite">Hover a sign to see where I've been.</p>
-      </div>
+    <section class="panel hero" aria-labelledby="name">
+      <div class="hair-v"></div><div class="hair-v"></div>
+      <h1 id="name" class="huge"><span>Ben</span><span>Vissarut</span></h1>
+      <p class="intro">I build programming languages, compilers and the APIs around them. Before code I inspected aircraft cabins and checked bank accounts for fraud, so I like systems that can't be wrong. Based in Toronto, looking for a junior developer role.</p>
+      <div class="meta"><span>43.65° N, 79.38° W</span><span>Scroll</span></div>
+    </section>
 
-      <!-- The traveller: walking from Bangkok to Toronto with code in the suitcase -->
-      <div class="traveller" role="img" aria-label="Pictogram of a person walking with a suitcase marked with curly braces">
-        <svg viewBox="0 0 200 250" style="overflow:visible">
-          <g class="pic draw" style="--delay:.2s">
-            <circle pathLength="1" cx="90" cy="26" r="18"/>
-            <path pathLength="1" d="M90 54L84 130"/>
-            <g class="leg-a"><path pathLength="1" d="M84 130L66 180L52 234h-12"/></g>
-            <g class="leg-b"><path pathLength="1" d="M84 130L102 182L110 234h14"/></g>
-            <g class="arm-a"><path pathLength="1" d="M89 68L68 100L60 130"/></g>
-            <path pathLength="1" d="M89 68L118 98L146 120"/>
-            <g class="case">
-              <path pathLength="1" d="M138 132v-12h22v12"/>
-              <rect pathLength="1" x="124" y="132" width="58" height="68"/>
-              <path pathLength="1" d="M146 146h-5v11l-6 6 6 6v11h5" style="stroke-width:6"/>
-              <path pathLength="1" d="M160 146h5v11l6 6-6 6v11h-5" style="stroke-width:6"/>
-            </g>
-          </g>
-        </svg>
+    <section class="field" aria-label="The words I work with, floating in 3D">
+      <div class="stage">
+        <canvas id="field"></canvas>
+        <div class="stack" id="stack" aria-hidden="true"><span>Read</span><span>Parse</span><span>Compile</span></div>
+        <p class="note">Every word here is something I work with. Scroll to turn the space, move the mouse to tilt it.</p>
       </div>
     </section>
 
-    <section class="wrap name" aria-labelledby="who">
-      <h1 id="who" class="rubber" data-rubber aria-label="Ben Vissarut">
-        <span class="row1"><span class="line">Ben</span><span class="caption-text" aria-hidden="true">Builds programming<br>languages, compilers<br>and APIs. Toronto.</span></span>
-        <span class="line">Vissarut</span>
-      </h1>
-      <p style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Builds programming languages, compilers and APIs. Based in Toronto.</p>
+    <section class="panel path" id="path" aria-labelledby="path-title">
+      <h2 id="path-title">Path</h2>
+      <ol class="rows">
+        <li><span class="when">2018</span><span class="what">Aircraft technology<small>Diploma in aviation electronics, Civil Aviation Training Center, Bangkok</small></span></li>
+        <li><span class="when">2018 to 2020</span><span class="what">Cabin mechanic<small>Overnight cabin and flight deck checks, Bangkok Airways</small></span></li>
+        <li><span class="when">2021 to 2022</span><span class="what">KYC associate<small>70 to 100 accounts a day checked against anti-money-laundering rules, Bitkub</small></span></li>
+        <li><span class="when">2022 to 2023</span><span class="what">New account specialist<small>Credit reports and risk checks, American Express, Bangkok</small></span></li>      </ol>
     </section>
 
-    <nav class="wrap" aria-label="Go to">
-      <div class="signs">
-        <a class="sign" href="projects.html"><span class="ico" data-icon="braces"></span>Projects<span class="go" data-icon="arrow"></span></a>
-        <a class="sign" href="#contact"><span class="ico" data-icon="mail"></span>Contact<span class="go" data-icon="down"></span></a>
-        <a class="sign" href="https://github.com/bennnto" target="_blank" rel="noopener"><span class="ico" data-icon="branch"></span>GitHub<span class="go" data-icon="out"></span></a>
-        <a class="sign" href="resume.pdf" download><span class="ico" data-icon="doc"></span>Resume<span class="go" data-icon="down"></span></a>
-      </div>
-    </nav>
+    <section class="panel work" aria-labelledby="work-title">
+      <h2 id="work-title">Work</h2>
+      <a class="to-projects" href="projects.html">
+        <span class="big huge">Projects<sup>19</sup></span>
+        <span class="go">View all</span>
+        <span class="names"><span>CPile</span><span>Stkt</span><span>GAFF</span><span>Glyphs</span><span>Vault API</span><span>Snippet API</span><span>and 13 more</span></span>
+      </a>
+    </section>
 
-    <section class="wrap contact" id="contact" aria-labelledby="contact-title">
+    <section class="panel contact" id="contact" aria-labelledby="contact-title">
       <h2 id="contact-title">Contact</h2>
-      <p class="lede">I'm looking for a junior developer role or internship. Email is the fastest way to reach me.</p>
-      <ul class="dir">
-        <li><a href="mailto:ben.promkaew@icloud.com"><span class="ico" data-icon="mail" data-delay="0"></span><span class="k">Email</span><span class="v">ben.promkaew@icloud.com</span><span class="go" data-icon="arrow" data-delay="0"></span></a></li>
-        <li><a href="https://www.linkedin.com/in/vissarutp/" target="_blank" rel="noopener"><span class="ico" data-icon="people" data-delay="0"></span><span class="k">LinkedIn</span><span class="v">in/vissarutp</span><span class="go" data-icon="out" data-delay="0"></span></a></li>
-        <li><a href="https://github.com/bennnto" target="_blank" rel="noopener"><span class="ico" data-icon="branch" data-delay="0"></span><span class="k">GitHub</span><span class="v">@bennnto</span><span class="go" data-icon="out" data-delay="0"></span></a></li>
-        <li><a href="resume.pdf" download><span class="ico" data-icon="doc" data-delay="0"></span><span class="k">Resume</span><span class="v">One page, PDF</span><span class="go" data-icon="down" data-delay="0"></span></a></li>
-        <li><div class="row"><span class="ico" data-icon="pin" data-delay="0"></span><span class="k">Based in</span><span class="v">Toronto, Canada</span><span></span></div></li>
+      <a class="email" href="mailto:ben.promkaew@icloud.com">ben.promkaew@icloud.com</a><br>
+      <button id="copy" type="button" data-email="ben.promkaew@icloud.com">Copy address</button>
+      <ul class="links">
+        <li><span>Code</span><a href="https://github.com/bennnto" target="_blank" rel="noopener">GitHub</a></li>
+        <li><span>Work history</span><a href="https://www.linkedin.com/in/vissarutp/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><span>One page</span><a href="resume.pdf" download>Resume (PDF)</a></li>
+        <li><span>Based in</span>Toronto, Canada</li>
       </ul>
-      <button class="copy" id="copy" type="button" data-email="ben.promkaew@icloud.com"><span>Copy address</span></button>
     </section>
   </main>
 
-  <footer><div class="wrap"><span>© 2026 Vissarut Promkaew</span><a href="#top" onclick="scrollTo(0,0);return false">Back to top</a></div></footer>
+  <button class="invert" id="invert" type="button" aria-pressed="false"><i></i>invert color</button>
+
   <script src="site.js"></script>
   <script>
-    // Story signs: say what each pictogram stands for
-    (function () {
-      const where = document.getElementById('where');
-      const say = li => { where.textContent = ''; const b = document.createElement('b'); b.textContent = li.dataset.where; where.append(b, ' ' + li.dataset.detail); };
-      document.querySelectorAll('#story li').forEach(li => {
-        li.setAttribute('aria-label', li.dataset.where + ': ' + li.dataset.detail);
-        li.addEventListener('mouseenter', () => say(li)); li.addEventListener('focus', () => say(li));
+  {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---------- Loader: counts to 100, then lifts away (once per visit) ---------- */
+    const loader = document.getElementById('loader');
+    if (getComputedStyle(loader).display !== 'none') {
+      const pct = document.getElementById('pct'), t0 = performance.now(), DUR = reduce ? 1 : 1700;
+      (function count(now) {
+        const p = Math.min(1, (now - t0) / DUR);
+        pct.textContent = Math.round(100 * (1 - Math.pow(1 - p, 2))) + '%';
+        if (p < 1) requestAnimationFrame(count);
+        else { loader.classList.add('done'); try { sessionStorage.setItem('bv-loaded', '1'); } catch (e) {} setTimeout(() => loader.remove(), 1000); }
+      })(t0);
+    }
+
+    /* ---------- Path rows slide up as they enter ---------- */
+    const rows = document.querySelectorAll('.rows li');
+    if ('IntersectionObserver' in window && !reduce) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.3 });
+      rows.forEach((r, i) => { r.querySelector('.what').style.transitionDelay = (i % 3) * 80 + 'ms'; io.observe(r); });
+    } else rows.forEach(r => r.classList.add('in'));
+
+    /* ---------- Token field: words placed in a 3D box, drawn on canvas with perspective ---------- */
+    const section = document.querySelector('.field'), cv = document.getElementById('field'), ctx = cv.getContext('2d'), stack = document.getElementById('stack');
+    const WORDS = ['Lex', 'Parse', 'Compile', 'Run', 'Ship', 'Tokens', 'AST', 'Types', 'Python', 'C', 'C#', 'Bash', 'CPile', 'Stkt', 'GAFF', 'Glyphs', 'FastAPI', 'Django', 'Toronto', 'Bangkok', 'Read', 'Build', 'Test', 'Debug', 'Precision'];
+    let seed = 20261127; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const items = Array.from({ length: 84 }, (_, i) => {
+      const vertical = rnd() < 0.28;
+      return {
+        text: WORDS[i % WORDS.length],
+        p: [(rnd() * 2 - 1) * 1.7, (rnd() * 2 - 1) * 1.1, (rnd() * 2 - 1) * 1.7],
+        dir: vertical ? [0, -1, 0] : [1, 0, 0],
+        up: vertical ? [1, 0, 0] : [0, 1, 0],
+        size: 0.06 + rnd() * 0.09,
+        bright: rnd() < 0.2,
+      };
+    });
+    const boxes = Array.from({ length: 9 }, () => {
+      const c = [(rnd() * 2 - 1) * 1.3, (rnd() * 2 - 1) * 0.8, (rnd() * 2 - 1) * 1.3], s = [0.25 + rnd() * 0.6, 0.2 + rnd() * 0.5, 0.25 + rnd() * 0.6];
+      const v = [];
+      for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) v.push([c[0] + x * s[0], c[1] + y * s[1], c[2] + z * s[2]]);
+      return v;
+    });
+    const EDGES = [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
+
+    let W = 0, H = 0, dpr = 1;
+    function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; }
+
+    let prog = 0, target = 0, mx = 0, my = 0, tmx = 0, tmy = 0;
+    addEventListener('pointermove', e => { tmx = e.clientX / innerWidth - 0.5; tmy = e.clientY / innerHeight - 0.5; }, { passive: true });
+    const ease = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+    const lerp = (a, b, t) => a + (b - a) * t;
+
+    function rotate(v, rx, ry, rz) {
+      let [x, y, z] = v, c, s;
+      c = Math.cos(ry); s = Math.sin(ry); [x, z] = [x * c + z * s, -x * s + z * c];
+      c = Math.cos(rx); s = Math.sin(rx); [y, z] = [y * c - z * s, y * s + z * c];
+      c = Math.cos(rz); s = Math.sin(rz); [x, y] = [x * c - y * s, x * s + y * c];
+      return [x, y, z];
+    }
+
+    function draw() {
+      const e = ease(prog);
+      const rx = lerp(0, 1.05, e) + my * 0.25, ry = lerp(0, -0.75, e) + mx * 0.35, rz = lerp(0, -0.42, e);
+      const D = lerp(3.2, 2.1, e), S = Math.min(W, H) * 0.95;
+      const proj = v => { const r = rotate(v, rx, ry, rz), z = r[2] + D; return [W / 2 + r[0] * S / z, H / 2 - r[1] * S / z, z]; };
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      ctx.globalAlpha = 0.22 + 0.78 * Math.min(1, prog * 5);           // field stays dim until scrolling starts
+
+      // Wireframe boxes: the rooms the words sit in
+      ctx.lineWidth = 1;
+      boxes.forEach(b => {
+        const pts = b.map(proj);
+        EDGES.forEach(([i, j]) => {
+          const a = pts[i], c = pts[j]; if (a[2] < 0.3 || c[2] < 0.3) return;
+          ctx.strokeStyle = `rgba(242,242,240,${Math.max(0.03, 0.16 - (a[2] + c[2]) * 0.02)})`;
+          ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(c[0], c[1]); ctx.stroke();
+        });
       });
-    })();
+
+      // Words, far to near, each laid on its own plane
+      ctx.font = '500 100px "Inter Tight", Helvetica, Arial, sans-serif';
+      const list = items.map(it => ({ it, P0: proj(it.p) })).filter(o => o.P0[2] > 0.35).sort((a, b) => b.P0[2] - a.P0[2]);
+      list.forEach(({ it, P0 }) => {
+        const w = ctx.measureText(it.text).width, wWorld = it.size * w / 72;
+        const P1 = proj(it.p.map((c, k) => c + it.dir[k] * wWorld)), Pu = proj(it.p.map((c, k) => c + it.up[k] * it.size));
+        const a = (P1[0] - P0[0]) / w, b = (P1[1] - P0[1]) / w, c = -(Pu[0] - P0[0]) / 72, d = -(Pu[1] - P0[1]) / 72;
+        if (a * d - b * c <= 0) return;                                  // seen from behind: skip
+        const depth = Math.max(0, Math.min(1, (5.2 - P0[2]) / 3.6));
+        ctx.fillStyle = `rgba(242,242,240,${(it.bright ? 0.95 : 0.3) * (0.25 + 0.75 * depth)})`;
+        ctx.setTransform(dpr * a, dpr * b, dpr * c, dpr * d, dpr * P0[0], dpr * P0[1]);
+        ctx.fillText(it.text, 0, 0);
+      });
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // The opening words fade as the space starts to turn
+      stack.style.opacity = Math.max(0, 1 - prog * 6);
+      stack.style.transform = `translate(-50%, -50%) scale(${1 + prog * 1.5})`;
+    }
+    size(); addEventListener('resize', () => { size(); draw(); });
+
+    function measure() {
+      const r = section.getBoundingClientRect();
+      target = Math.max(0, Math.min(1, -r.top / (r.height - innerHeight)));
+      return r.bottom > 0 && r.top < innerHeight;
+    }
+    if (reduce) { prog = 0.55; stack.style.display = 'none'; draw(); }
+    else {
+      draw();
+      if (document.fonts) document.fonts.ready.then(draw);
+      (function loop() {
+        if (measure()) {
+          prog += (target - prog) * 0.08; mx += (tmx - mx) * 0.05; my += (tmy - my) * 0.05;
+          draw();
+        }
+        requestAnimationFrame(loop);
+      })();
+    }
+  }
   </script>
 </body>
 </html>
