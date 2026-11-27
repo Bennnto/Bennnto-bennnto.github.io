@@ -3,129 +3,104 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>
-    document.documentElement.classList.add('js');
-    try { if (sessionStorage.getItem('arrive')) { document.documentElement.classList.add('arrive'); sessionStorage.removeItem('arrive'); } } catch (e) {}
-  </script>
   <title>Ben Vissarut</title>
-  <meta name="description" content="Ben Vissarut Promkaew: developer in Toronto building programming languages, compilers and APIs." />
+  <meta name="description" content="Ben Vissarut Promkaew builds programming languages, compilers and the APIs around them. Toronto." />
   <meta property="og:title" content="Ben Vissarut" />
-  <meta property="og:description" content="Developer in Toronto building programming languages, compilers and APIs." />
+  <meta property="og:description" content="I build programming languages, compilers and the APIs around them." />
   <meta property="og:url" content="https://bennnnto.me" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css" />
   <style>
-    .hero { min-height: 100svh; display: grid; grid-template-rows: 1fr auto; padding-block: 110px 32px; }
-    .hero-main { align-self: center; }
-    .giant { margin-top: 26px; }
-    .giant .row.two { padding-left: clamp(16px, 9vw, 180px); }
-    .hero-sub { margin-top: 40px; display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; transform-style: preserve-3d; }
-    .hero-sub p { max-width: 26em; font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.5; color: var(--ink-2); }
-    #rot { color: var(--accent); font-family: var(--mono); font-size: .9em; }
-    .ctas { display: flex; gap: 10px; flex-wrap: wrap; transform-style: preserve-3d; }
-    .meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
-    .meta .down { animation: nudge 1.8s var(--ease) infinite; display: inline-block; }
-    @keyframes nudge { 50% { transform: translateY(4px); } }
+    .hero { min-height: calc(100svh - 80px); display: flex; flex-direction: column; justify-content: center; padding-block: 24px 64px; }
+    .intro { margin-top: clamp(28px, 4vw, 44px); display: flex; justify-content: space-between; align-items: end; gap: 24px 48px; flex-wrap: wrap; }
+    .intro p { font-size: clamp(1.15rem, 2.2vw, 1.45rem); line-height: 1.45; max-width: 24em; }
+    .intro p span { color: var(--muted); }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-    /* One big link to the projects page */
-    .to-projects { display: block; position: relative; border-block: 1px solid var(--ink); padding: clamp(28px, 5vw, 56px) 0; overflow: hidden; isolation: isolate; }
-    .to-projects::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--accent); transform: scaleY(0); transform-origin: bottom; transition: transform .6s var(--ease); }
-    .to-projects:hover::before { transform: scaleY(1); }
-    .tp-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    .tp-title { font-weight: 900; font-size: clamp(2.6rem, 10vw, 8.5rem); letter-spacing: -0.06em; line-height: .85; text-transform: uppercase; transition: color .3s, transform .6s var(--ease); }
-    .tp-title sup { font-family: var(--mono); font-weight: 400; font-size: .16em; letter-spacing: 0; vertical-align: top; margin-left: .2em; color: var(--accent); transition: color .3s; }
-    .tp-arrow { flex-shrink: 0; width: clamp(48px, 8vw, 96px); height: clamp(48px, 8vw, 96px); border-radius: 50%; border: 1px solid var(--ink); display: grid; place-items: center; transition: transform .6s var(--ease), background .3s, border-color .3s, color .3s; }
-    .tp-arrow svg { width: 40%; height: 40%; }
-    .tp-names { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 22px; transition: color .3s; }
-    .to-projects:hover .tp-title { color: var(--white); transform: translateX(14px); }
-    .to-projects:hover .tp-title sup, .to-projects:hover .tp-names { color: var(--white); }
-    .to-projects:hover .tp-arrow { transform: rotate(-45deg); background: var(--white); border-color: var(--white); color: var(--accent); }
+    /* Live lexer */
+    .lexer { border-top: 1px solid var(--rule); padding-block: clamp(64px, 10vw, 112px); }
+    .lexer-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px 48px; align-items: end; }
+    .field { margin-top: 36px; display: flex; align-items: center; gap: 14px; border: 2px solid var(--ink); border-radius: 12px; padding: 4px 4px 4px 18px; background: var(--paper); transition: border-color .2s, box-shadow .2s; }
+    .field:focus-within { border-color: var(--keyword); box-shadow: 0 0 0 4px color-mix(in srgb, var(--keyword) 15%, transparent); }
+    .field label { color: var(--muted); font-family: var(--code); font-size: .95rem; white-space: nowrap; }
+    .field input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; padding: 14px 8px; font-family: var(--code); font-size: clamp(1rem, 2.2vw, 1.25rem); }
+    .tokens { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; min-height: 64px; }
+    .tok { --c: var(--ink); display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 12px 6px; border-radius: 8px; background: color-mix(in srgb, var(--c) 9%, var(--paper)); border-bottom: 3px solid var(--c); }
+    .tok code { font-family: var(--code); font-size: 1.05rem; color: var(--c); white-space: pre; }
+    .tok span { font-size: .78rem; color: var(--muted); }
+    .tok.keyword { --c: var(--keyword); } .tok.string { --c: var(--string); } .tok.number { --c: var(--number); }
+    .tok.operator { --c: var(--operator); } .tok.punctuation, .tok.comment, .tok.unknown { --c: var(--punct); }
+    #token-count { margin-top: 14px; color: var(--muted); font-size: .95rem; }
+
+    /* Contact */
+    .contact { border-top: 1px solid var(--rule); padding-block: clamp(64px, 10vw, 112px); }
+    .email { display: inline-block; margin-top: 18px; font-size: clamp(1.6rem, 6vw, 4.4rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; font-variation-settings: "wdth" 80, "opsz" 96; text-decoration: none; word-break: break-all;
+      background: linear-gradient(var(--keyword), var(--keyword)) 0 100% / 100% 4px no-repeat; padding-bottom: 6px; transition: color .2s, font-variation-settings .45s var(--ease); }
+    .email:hover { color: var(--keyword); font-variation-settings: "wdth" 100, "opsz" 96; }
+    .contact .actions { margin-top: 28px; }
+    .links { margin-top: 56px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--rule); list-style: none; }
+    .links li { padding: 18px 16px 0 0; }
+    .links dt, .links .k { color: var(--muted); font-size: .9rem; }
+    .links a { font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 5px; text-decoration-color: var(--rule); transition: text-decoration-color .2s; }
+    .links a:hover { text-decoration-color: var(--keyword); }
+    @media (max-width: 760px) { .lexer-head { grid-template-columns: 1fr; } .links { grid-template-columns: 1fr 1fr; row-gap: 8px; } }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap bar">
-      <a href="#top" class="brand" aria-label="Ben Vissarut, back to top">Ben Vissarut<i></i></a>
-      <nav aria-label="Main">
-        <a href="#top" class="active nav-home">Home</a>
-        <a href="projects.html" data-page="Projects">Projects</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </div>
+  <header class="wrap top">
+    <a class="me" href="redesign.html">Ben Vissarut</a>
+    <nav aria-label="Main">
+      <a href="projects.html">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </header>
 
-  <main id="top">
-    <!-- HERO -->
-    <div class="clip">
-      <div class="hero wrap">
-        <div class="hero-main">
-          <p class="mono status in" style="--i:0"><i></i>Open to junior developer roles</p>
-          <h1 class="giant" aria-label="Ben Vissarut" data-tilt>
-            <span class="row in" style="--i:1" data-split data-z="40">Ben</span>
-            <span class="row two in" style="--i:2" data-split data-z="70">Vissa<span class="hollow">rut</span></span>
-          </h1>
-          <div class="hero-sub">
-            <p class="in" style="--i:3">Developer in Toronto who builds <span id="rot" data-words="programming languages|compilers|REST APIs|browser games">programming languages</span>.</p>
-            <div class="ctas in" style="--i:4">
-              <a class="pill solid" href="projects.html" data-page="Projects" data-magnetic data-cursor="VIEW">View projects <span class="arr">→</span></a>
-              <a class="pill line" href="#contact" data-magnetic>Contact</a>
-            </div>
-          </div>
+  <main>
+    <section class="wrap hero" aria-labelledby="name">
+      <h1 id="name" class="rubber" data-rubber aria-label="Ben Vissarut">
+        <span class="line">Ben</span><span class="line">Vissarut</span>
+      </h1>
+      <div class="intro">
+        <p>I build programming languages, compilers and the APIs around them. <span>Based in Toronto and looking for a junior developer role.</span></p>
+        <div class="actions">
+          <a class="btn primary" href="projects.html">See my projects</a>
+          <a class="btn" href="#contact">Get in touch</a>
         </div>
-        <div class="meta mono in" style="--i:5">
-          <span>43.65°N / 79.38°W</span>
-          <span>Toronto <span id="clock">--:--</span></span>
-          <span>Scroll <span class="down">↓</span></span>
-        </div>
-      </div>
-    </div>
-
-    <!-- LINK TO PROJECTS PAGE -->
-    <section style="padding-bottom: 0">
-      <div class="wrap reveal">
-        <a class="to-projects" href="projects.html" data-page="Projects" data-cursor="VIEW">
-          <div class="tp-row">
-            <span class="tp-title">Projects<sup>19</sup></span>
-            <span class="tp-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-          </div>
-          <div class="tp-names mono"><span>CPile</span><span>Stkt</span><span>GAFF</span><span>Glyphs</span><span>Vault API</span><span>+14 more</span></div>
-        </a>
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section id="contact">
-      <div class="wrap">
-        <div class="sec-head reveal">
-          <div><p class="mono">Contact</p><h2>Say hello</h2></div>
-          <p class="mono">Open to junior roles &amp; internships</p>
-        </div>
-        <div class="card reveal">
-          <div class="card-body">
-            <p class="mono">Email</p>
-            <a class="email" id="email" href="mailto:ben.promkaew@icloud.com" data-cursor="MAIL">ben.promkaew@icloud.com</a>
-            <div class="actions">
-              <a class="pill solid" href="mailto:ben.promkaew@icloud.com" data-magnetic>Send an email <span class="arr">→</span></a>
-              <button class="pill line" id="copy" type="button" data-magnetic>Copy address</button>
-            </div>
-          </div>
-          <div class="info">
-            <div><span class="mono">Based in</span><strong>Toronto, ON</strong></div>
-            <a href="https://github.com/bennnto" target="_blank" rel="noopener"><span class="mono">GitHub</span><strong>@bennnto <span>↗</span></strong></a>
-            <a href="https://www.linkedin.com/in/vissarutp/" target="_blank" rel="noopener"><span class="mono">LinkedIn</span><strong>vissarutp <span>↗</span></strong></a>
-            <a href="resume.pdf" download data-cursor="SAVE"><span class="mono">Resume</span><strong>PDF <span>↓</span></strong></a>
-          </div>
-        </div>
+    <section class="wrap lexer" aria-labelledby="lexer-title">
+      <div class="lexer-head">
+        <h2 id="lexer-title">Every compiler starts by reading your code one token at a time.</h2>
+        <p class="lede">This is that first step, running live. Type any line and watch it split into keywords, names, strings and numbers, the same way my languages Stkt and GAFF read their source.</p>
       </div>
+      <div class="field">
+        <label for="src">your code</label>
+        <input id="src" type="text" spellcheck="false" autocomplete="off" value='let greeting = "hello, " + name  # say hi' />
+      </div>
+      <ol class="tokens" id="tokens" aria-live="polite"></ol>
+      <p id="token-count"></p>
+    </section>
+
+    <section class="wrap contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Say hello</h2>
+      <a class="email" href="mailto:ben.promkaew@icloud.com">ben.promkaew@icloud.com</a>
+      <div class="actions">
+        <a class="btn primary" href="mailto:ben.promkaew@icloud.com">Write an email</a>
+        <button class="btn" id="copy" type="button" data-email="ben.promkaew@icloud.com">Copy address</button>
+      </div>
+      <ul class="links">
+        <li><div class="k">Code</div><a href="https://github.com/bennnto" target="_blank" rel="noopener">GitHub</a></li>
+        <li><div class="k">Work history</div><a href="https://www.linkedin.com/in/vissarutp/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><div class="k">One page</div><a href="resume.pdf" download>Resume (PDF)</a></li>
+        <li><div class="k">Based in</div><span style="font-weight:600">Toronto, Canada</span></li>
+      </ul>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap mono"><span>© 2026 Vissarut Promkaew</span><a href="#top">Back to top ↑</a></div>
-  </footer>
-
+  <footer><div class="wrap"><span>© 2026 Vissarut Promkaew</span><a href="projects.html">All projects</a></div></footer>
   <script src="site.js"></script>
 </body>
 </html>
