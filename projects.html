@@ -7,75 +7,65 @@
   <meta name="description" content="Projects by Ben Vissarut Promkaew: programming languages, compilers, APIs, tools and a browser game." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css" />
   <style>
     html, body { height: 100%; }
     body { display: flex; flex-direction: column; }
     body > header { width: 100%; }
-    main { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; padding-block: 8px 24px; }
+    main { flex: 1; display: flex; flex-direction: column; justify-content: center; }
 
-    /* Only the project names: rows that slide and loop forever */
-    .track { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
-    .belt { display: flex; width: max-content; list-style: none; will-change: transform; }
-    .item { --c: var(--ink); display: inline-flex; align-items: baseline; gap: .18em; padding-right: .55em; text-decoration: none; color: var(--c);
-      font-size: clamp(3rem, 10vh, 8rem); font-weight: 760; line-height: 1.05; letter-spacing: -0.035em; white-space: nowrap;
-      font-variation-settings: "wdth" 75, "opsz" 96; transition: font-variation-settings .5s var(--ease), opacity .3s; }
-    .item sup { font-size: .16em; font-weight: 500; letter-spacing: 0; font-variation-settings: "wdth" 100; color: var(--muted); transform: translateY(-.2em); }
-    .track:hover .item, .track:focus-within .item { opacity: .25; }
-    .track .item:hover, .track .item:focus-visible { opacity: 1; font-variation-settings: "wdth" 100, "wght" 300, "opsz" 96; }
-    .item:focus-visible { outline-offset: -4px; }
-    .py { --c: var(--string); } .c { --c: var(--keyword); } .js { --c: var(--operator); } .cs { --c: var(--number); } .sh { --c: var(--punct); }
+    /* One line of every project, huge and heavy, sliding forever */
+    .track { overflow: hidden; border-block: 3px solid var(--ink); }
+    .belt { display: flex; width: max-content; will-change: transform; }
+    .item { display: inline-flex; align-items: center; gap: .22em; padding: .12em .45em .1em .3em; border-right: 3px solid var(--ink);
+      font-size: clamp(4.5rem, 24vh, 15rem); font-weight: 900; line-height: 1; text-transform: uppercase; letter-spacing: -0.02em; white-space: nowrap;
+      font-variation-settings: "wdth" 112; transition: background .2s, font-variation-settings .45s var(--ease); }
+    .item .ico { width: .62em; height: .62em; flex-shrink: 0; transform: translateY(-.04em); }
+    .item .pic { stroke-width: 3.8; stroke-dasharray: none; animation: none; }
+    .item:hover, .item:focus-visible { background: var(--sign); font-variation-settings: "wdth" 80; }
+    .item:focus-visible { outline: none; }
 
-    /* Description shows only while a name is hovered or focused */
-    .caption { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 12px); z-index: 5; max-width: min(92vw, 560px); padding: 10px 16px; border-radius: 10px; background: var(--ink); color: var(--paper); font-size: .95rem; line-height: 1.45; text-align: center; opacity: 0; pointer-events: none; transition: opacity .2s, transform .3s var(--ease); }
+    /* Description: shows only while a name is hovered or focused */
+    .caption { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 12px); z-index: 5; width: max-content; max-width: min(92vw, 620px);
+      padding: 12px 18px; background: var(--ink); color: var(--paper); font-size: 1rem; line-height: 1.4; opacity: 0; pointer-events: none; transition: opacity .2s, transform .3s var(--ease); }
     .caption.on { opacity: 1; transform: translate(-50%, 0); }
-    .caption b { font-weight: 700; }
+    .caption b { color: var(--sign); font-weight: 900; text-transform: uppercase; margin-right: 6px; }
 
-    @media (prefers-reduced-motion: reduce) { .belt { flex-wrap: wrap; width: auto; } .belt [aria-hidden] { display: none; } .track { mask-image: none; -webkit-mask-image: none; } }
+    @media (prefers-reduced-motion: reduce) { .belt { flex-wrap: wrap; width: auto; } .belt [aria-hidden] { display: none; } .item { font-size: clamp(2.4rem, 8vw, 5rem); } }
   </style>
 </head>
 <body>
   <header class="wrap top">
-    <a class="me" href="redesign.html">Ben Vissarut</a>
+    <a class="me" href="redesign.html" aria-label="Ben Vissarut, home"><span class="ico" data-icon="braces"></span>Ben Vissarut</a>
     <nav aria-label="Main">
-      <a href="projects.html" aria-current="page">Projects</a>
-      <a href="redesign.html#contact">Contact</a>
+      <a href="projects.html" aria-current="page"><span class="ico" data-icon="braces"></span>Projects</a>
+      <a href="redesign.html#contact"><span class="ico" data-icon="mail"></span>Contact</a>
     </nav>
   </header>
 
   <main>
-    <h1 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Projects</h1>
-
-    <div class="track" data-speed="38" data-dir="-1"><div class="belt">
-      <a class="item py" href="https://github.com/Bennnto/CPile" target="_blank" rel="noopener" data-desc="Transpiles type-annotated Python into readable C, then compiles it." data-lang="Python and C">CPile</a>
-      <a class="item py" href="https://github.com/Bennnto/Stkt" target="_blank" rel="noopener" data-desc="A statically typed, self-hosted language built for clarity and safety." data-lang="Python">Stkt</a>
-      <a class="item c" href="https://github.com/Bennnto/GAFF" target="_blank" rel="noopener" data-desc="A compiled language with its own lexer, parser and code generator." data-lang="C">GAFF</a>
-      <a class="item js" href="game.html" data-desc="A word-building puzzle on a 7×7 board. Plays in your browser." data-lang="JavaScript">Glyphs<sup>play</sup></a>
-    </div></div>
-
-    <div class="track" data-speed="52" data-dir="1"><div class="belt">
-      <a class="item py" href="https://codeberg.org/bennnto/Vault-API" target="_blank" rel="noopener" data-desc="JWT-secured storage and data management REST API." data-lang="Python, FastAPI">Vault API</a>
-      <a class="item py" href="https://github.com/Bennnto/snippet_api" target="_blank" rel="noopener" data-desc="REST API for saving and managing code snippets." data-lang="Python, FastAPI, PostgreSQL">Snippet API</a>
-      <a class="item py" href="https://github.com/Bennnto/shortener" target="_blank" rel="noopener" data-desc="Turns long links into short ones, backed by SQL." data-lang="Python, FastAPI">Shortener</a>
-      <a class="item py" href="https://github.com/Bennnto/Django_User_Identity" target="_blank" rel="noopener" data-desc="Sign-up, login, logout and password reset." data-lang="Python, Django">User Identity</a>
-      <a class="item py" href="https://github.com/Bennnto/tracking_calendar/tree/main" target="_blank" rel="noopener" data-desc="A calendar and expense tracking dashboard." data-lang="Python, Django">Tracking Calendar</a>
-    </div></div>
-
-    <div class="track" data-speed="44" data-dir="-1"><div class="belt">
-      <a class="item py" href="https://github.com/Bennnto/undercovered" target="_blank" rel="noopener" data-desc="Finds faces in video and blurs them in real time." data-lang="Python, OpenCV">Undercovered</a>
-      <a class="item py" href="https://github.com/Bennnto/Weather" target="_blank" rel="noopener" data-desc="A desktop weather forecast app." data-lang="Python, PyQt5">Weather</a>
-      <a class="item py" href="https://github.com/Bennnto/Weather_forecast" target="_blank" rel="noopener" data-desc="Live forecasts from an external weather API." data-lang="Python">Forecast</a>
-      <a class="item py" href="https://github.com/Bennnto/Pomodoro_Timer" target="_blank" rel="noopener" data-desc="A focus timer with command-line and window modes." data-lang="Python, tkinter">Pomodoro</a>
-      <a class="item py" href="https://github.com/Bennnto/Expense_tracker" target="_blank" rel="noopener" data-desc="A command-line ledger that saves to JSON." data-lang="Python">Expenses</a>
-    </div></div>
-
-    <div class="track" data-speed="60" data-dir="1"><div class="belt">
-      <a class="item py" href="https://github.com/Bennnto/Cli-Todo-list" target="_blank" rel="noopener" data-desc="A to-do list that lives in the terminal." data-lang="Python">Todo</a>
-      <a class="item py" href="https://github.com/Bennnto/Python" target="_blank" rel="noopener" data-desc="Temperature converter with a small window, from Harvard's CS50P." data-lang="Python, PyQt6">Converter</a>
-      <a class="item cs" href="https://github.com/bennnto" target="_blank" rel="noopener" data-desc="Tracks stock in and out from the console." data-lang="C#, .NET">Inventory</a>
-      <a class="item sh" href="https://github.com/bennnto" target="_blank" rel="noopener" data-desc="Prints a Mac's hardware stats from a shell script." data-lang="Bash">Sysmon</a>
-      <a class="item js" href="https://github.com/bennnto" target="_blank" rel="noopener" data-desc="A self-hosted dashboard for browser bookmarks." data-lang="HTML, CSS and JavaScript">Bookmarks</a>
+    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Projects</h1>
+    <div class="track"><div class="belt">
+      <a class="item" href="https://github.com/Bennnto/CPile" target="_blank" rel="noopener" data-desc="Transpiles type-annotated Python into readable C, then compiles it. Python and C."><span class="ico" data-icon="braces"></span>CPile</a>
+      <a class="item" href="https://github.com/Bennnto/Stkt" target="_blank" rel="noopener" data-desc="A statically typed, self-hosted language built for clarity and safety. Python."><span class="ico" data-icon="braces"></span>Stkt</a>
+      <a class="item" href="https://github.com/Bennnto/GAFF" target="_blank" rel="noopener" data-desc="A compiled language with its own lexer, parser and code generator. C."><span class="ico" data-icon="braces"></span>GAFF</a>
+      <a class="item" href="game.html" data-desc="A word-building puzzle on a 7×7 board. Click to play it in your browser."><span class="ico" data-icon="tile"></span>Glyphs</a>
+      <a class="item" href="https://codeberg.org/bennnto/Vault-API" target="_blank" rel="noopener" data-desc="JWT-secured storage and data management REST API. Python, FastAPI."><span class="ico" data-icon="plug"></span>Vault API</a>
+      <a class="item" href="https://github.com/Bennnto/snippet_api" target="_blank" rel="noopener" data-desc="REST API for saving and managing code snippets. Python, FastAPI, PostgreSQL."><span class="ico" data-icon="plug"></span>Snippet API</a>
+      <a class="item" href="https://github.com/Bennnto/shortener" target="_blank" rel="noopener" data-desc="Turns long links into short ones, backed by SQL. Python, FastAPI."><span class="ico" data-icon="plug"></span>Shortener</a>
+      <a class="item" href="https://github.com/Bennnto/Django_User_Identity" target="_blank" rel="noopener" data-desc="Sign-up, login, logout and password reset. Python, Django."><span class="ico" data-icon="plug"></span>User Identity</a>
+      <a class="item" href="https://github.com/Bennnto/tracking_calendar/tree/main" target="_blank" rel="noopener" data-desc="A calendar and expense tracking dashboard. Python, Django."><span class="ico" data-icon="plug"></span>Calendar</a>
+      <a class="item" href="https://github.com/Bennnto/undercovered" target="_blank" rel="noopener" data-desc="Finds faces in video and blurs them in real time. Python, OpenCV."><span class="ico" data-icon="wrench"></span>Undercovered</a>
+      <a class="item" href="https://github.com/Bennnto/Weather" target="_blank" rel="noopener" data-desc="A desktop weather forecast app. Python, PyQt5."><span class="ico" data-icon="wrench"></span>Weather</a>
+      <a class="item" href="https://github.com/Bennnto/Weather_forecast" target="_blank" rel="noopener" data-desc="Live forecasts from an external weather API. Python."><span class="ico" data-icon="wrench"></span>Forecast</a>
+      <a class="item" href="https://github.com/Bennnto/Pomodoro_Timer" target="_blank" rel="noopener" data-desc="A focus timer with command-line and window modes. Python, tkinter."><span class="ico" data-icon="wrench"></span>Pomodoro</a>
+      <a class="item" href="https://github.com/Bennnto/Expense_tracker" target="_blank" rel="noopener" data-desc="A command-line ledger that saves to JSON. Python."><span class="ico" data-icon="wrench"></span>Expenses</a>
+      <a class="item" href="https://github.com/Bennnto/Cli-Todo-list" target="_blank" rel="noopener" data-desc="A to-do list that lives in the terminal. Python."><span class="ico" data-icon="wrench"></span>Todo</a>
+      <a class="item" href="https://github.com/Bennnto/Python" target="_blank" rel="noopener" data-desc="Temperature converter with a small window, from Harvard's CS50P. Python, PyQt6."><span class="ico" data-icon="wrench"></span>Converter</a>
+      <a class="item" href="https://github.com/bennnto" target="_blank" rel="noopener" data-desc="Tracks stock in and out from the console. C#, .NET."><span class="ico" data-icon="wrench"></span>Inventory</a>
+      <a class="item" href="https://github.com/bennnto" target="_blank" rel="noopener" data-desc="Prints a Mac's hardware stats from a shell script. Bash."><span class="ico" data-icon="wrench"></span>Sysmon</a>
+      <a class="item" href="https://github.com/bennnto" target="_blank" rel="noopener" data-desc="A self-hosted dashboard for browser bookmarks. HTML, CSS and JavaScript."><span class="ico" data-icon="wrench"></span>Bookmarks</a>
     </div></div>
   </main>
 
@@ -83,57 +73,47 @@
 
   <script src="site.js"></script>
   <script>
-  /* Each row of names loops forever, slows to a stop under the pointer or keyboard focus,
-     and gets a short push from scrolling. Nothing else on the page moves. */
+  /* One line of project names loops forever. It eases to a stop under the pointer or keyboard
+     focus, and scrolling or the mouse wheel pushes it along. Nothing else on the page moves. */
   (function () {
     const caption = document.getElementById('caption');
+    const track = document.querySelector('.track'), belt = track.querySelector('.belt');
     const describe = a => {
       caption.textContent = '';
-      const b = document.createElement('b'); b.textContent = a.textContent.replace(/play$/, '') + '. ';
-      caption.append(b, a.dataset.desc + ' ' + a.dataset.lang + '.');
-      caption.classList.add('on');
+      const b = document.createElement('b'); b.textContent = a.textContent.trim();
+      caption.append(b, a.dataset.desc); caption.classList.add('on');
     };
     const hide = () => caption.classList.remove('on');
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.querySelectorAll('.item').forEach(a => { a.addEventListener('mouseenter', () => describe(a)); a.addEventListener('mouseleave', hide); a.addEventListener('focus', () => describe(a)); a.addEventListener('blur', hide); });
-      return;
+    belt.addEventListener('pointerover', e => { const a = e.target.closest('.item'); if (a) describe(a); });
+    belt.addEventListener('focusin', e => { const a = e.target.closest('.item'); if (a) describe(a); });
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { belt.addEventListener('pointerleave', hide); belt.addEventListener('focusout', hide); return; }
+
+    const originals = [...belt.children];
+    let setW = 0, x = 0, v = 1, hold = false, push = 0;
+    // Repeat the names until they cover the screen twice, so the loop never shows a gap
+    function fill() {
+      belt.querySelectorAll('[aria-hidden="true"].item').forEach(n => n.remove());
+      setW = belt.scrollWidth; let copies = Math.ceil((innerWidth * 2) / setW);
+      while (copies-- > 0) originals.forEach(o => { const c = o.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; belt.append(c); });
     }
+    fill();
+    addEventListener('resize', fill);
+    if (document.fonts) document.fonts.ready.then(fill);
 
-    let scrollBoost = 0, lastY = scrollY;
-    addEventListener('scroll', () => { scrollBoost += Math.min(40, Math.abs(scrollY - lastY)); lastY = scrollY; }, { passive: true });
+    belt.addEventListener('focusin', () => { hold = true; });
+    belt.addEventListener('focusout', () => { hold = false; hide(); });
+    track.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hold = true; });
+    track.addEventListener('pointerleave', () => { hold = false; hide(); });
+    addEventListener('wheel', e => { push += (e.deltaY + e.deltaX) * 0.6; }, { passive: true });
 
-    const rows = [...document.querySelectorAll('.track')].map(track => {
-      const belt = track.querySelector('.belt'), originals = [...belt.children];
-      // Repeat the names until they cover the screen twice, so the loop never shows a gap
-      const fill = () => {
-        belt.querySelectorAll('[aria-hidden]').forEach(n => n.remove());
-        const setW = belt.scrollWidth; let copies = Math.ceil((innerWidth * 2) / setW);
-        while (copies-- > 0) originals.forEach(o => { const c = o.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; belt.append(c); });
-        return setW;
-      };
-      const row = { belt, setW: fill(), x: 0, v: 1, hold: false, speed: +track.dataset.speed, dir: +track.dataset.dir, fill };
-      belt.addEventListener('pointerover', e => { const a = e.target.closest('.item'); if (a) describe(a); });
-      belt.addEventListener('focusin', e => { const a = e.target.closest('.item'); if (a) { describe(a); row.hold = true; } });
-      belt.addEventListener('focusout', () => { row.hold = false; hide(); });
-      track.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') row.hold = true; });
-      track.addEventListener('pointerleave', () => { row.hold = false; hide(); });
-      return row;
-    });
-    const refill = () => rows.forEach(r => { r.setW = r.fill(); });
-    addEventListener('resize', refill);
-    if (document.fonts) document.fonts.ready.then(refill);
-
-    let last = performance.now();
+    const SPEED = 90; let last = performance.now();
     (function tick(now) {
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
-      scrollBoost *= 0.92;
-      rows.forEach(r => {
-        r.v += ((r.hold ? 0 : 1) - r.v) * 0.08;                 // ease to a stop and back
-        const push = r.hold ? 0 : scrollBoost * 0.12 * r.speed;
-        r.x += r.dir * (r.speed * r.v + push) * dt;
-        r.x = ((r.x % r.setW) - r.setW) % r.setW;                 // stay within one set width
-        r.belt.style.transform = `translate3d(${r.x}px, 0, 0)`;
-      });
+      v += ((hold ? 0 : 1) - v) * 0.08;
+      push *= 0.9;
+      x -= (SPEED * v) * dt + push * dt;
+      x = ((x % setW) - setW) % setW;
+      belt.style.transform = `translate3d(${x}px, 0, 0)`;
       requestAnimationFrame(tick);
     })(last);
   })();
