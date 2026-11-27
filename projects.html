@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    document.documentElement.classList.add('js');
+    try { if (sessionStorage.getItem('arrive')) { document.documentElement.classList.add('arrive'); sessionStorage.removeItem('arrive'); } } catch (e) {}
+  </script>
+  <title>Projects · Ben Vissarut</title>
+  <meta name="description" content="Projects by Ben Vissarut Promkaew: programming languages, compilers, APIs, tools and games." />
+  <meta property="og:title" content="Projects · Ben Vissarut" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
+  <style>
+    .page-head { padding-block: 140px 40px; }
+    .head-sub { margin-top: 36px; display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+    .head-sub p { max-width: 26em; font-size: clamp(1.05rem, 2vw, 1.25rem); line-height: 1.5; color: var(--ink-2); }
+    .head-sub p b { color: var(--ink); font-weight: 600; }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filters button { font-family: var(--mono); font-size: .74rem; letter-spacing: .04em; padding: 9px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--white); transition: background .25s, color .25s, border-color .25s, translate .5s var(--ease); }
+    .filters button sup { margin-left: 4px; font-size: .62rem; color: var(--ink-2); transition: color .25s; }
+    .filters button:hover { border-color: var(--ink); }
+    .filters button[aria-pressed="true"] { background: var(--ink); color: var(--white); border-color: var(--ink); }
+    .filters button[aria-pressed="true"] sup { color: var(--accent); }
+
+    .list-wrap { padding-block: 24px clamp(88px, 12vw, 140px); }
+    .projects { list-style: none; border-top: 1px solid var(--ink); counter-reset: p; }
+    .projects li { border-bottom: 1px solid var(--line); counter-increment: p; }
+    .projects li[hidden] { display: none; }
+    .projects a { position: relative; display: grid; grid-template-columns: 48px minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, .8fr) 22px; gap: 6px 20px; align-items: center; padding: clamp(18px, 2.4vw, 26px) 10px; isolation: isolate; overflow: hidden; }
+    .projects a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--accent); transform: scaleY(0); transform-origin: bottom; transition: transform .5s var(--ease); }
+    .projects a:hover::before, .projects a:focus-visible::before { transform: scaleY(1); }
+    .projects a:focus-visible { outline: none; }
+    .idx { font-family: var(--mono); font-size: .74rem; color: var(--ink-2); }
+    .idx::before { content: counter(p, decimal-leading-zero); }
+    .pname { font-size: clamp(1.5rem, 3.6vw, 2.8rem); font-weight: 900; letter-spacing: -0.045em; line-height: 1; text-transform: uppercase; transition: transform .5s var(--ease); }
+    .pdesc { color: var(--ink-2); font-size: .98rem; line-height: 1.4; }
+    .pstack { font-family: var(--mono); font-size: .7rem; color: var(--ink-2); text-align: right; }
+    .parr { width: 20px; height: 20px; color: var(--ink-2); transition: transform .4s var(--ease); }
+    .projects a > * { transition: color .3s, transform .5s var(--ease); }
+    .projects a:hover > *, .projects a:focus-visible > * { color: var(--white); }
+    .projects a:hover .pname { transform: translateX(10px); }
+    .projects a:hover .parr { transform: translate(3px, -3px); }
+    .projects a.local:hover .parr { transform: translateX(4px); }
+    .badge { display: inline-block; vertical-align: middle; margin-left: 10px; font-family: var(--mono); font-size: .6rem; font-weight: 400; letter-spacing: .08em; padding: 4px 9px; background: var(--ink); color: var(--white); border-radius: 99px; transform: translateY(-3px); }
+    @media (max-width: 860px) {
+      .projects a { grid-template-columns: 36px minmax(0, 1fr) 22px; }
+      .pdesc { grid-column: 2; grid-row: 2; }
+      .pstack { display: none; }
+      .parr { grid-column: 3; grid-row: 1; }
+    }
+
+    /* 3D rolling cube on project names */
+    .cube { display: inline-grid; transform-style: preserve-3d; transform: perspective(10em) rotateX(0deg); transition: transform .7s var(--ease); }
+    .cube .face { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; line-height: 1; }
+    .cube .f1 { transform: translateZ(.5em); }
+    .cube .f2 { transform: rotateX(-90deg) translateZ(.5em); font-weight: 200; letter-spacing: -0.02em; }
+    .projects a:hover .cube, .projects a:focus-visible .cube { transform: perspective(10em) rotateX(90deg); }
+
+    .end { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: clamp(32px, 5vw, 56px) 0; border-top: 1px solid var(--ink); }
+    .end h2 { margin: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a href="redesign.html" class="brand" data-page="Home" aria-label="Ben Vissarut, home">Ben Vissarut<i></i></a>
+      <nav aria-label="Main">
+        <a href="redesign.html" class="nav-home" data-page="Home">Home</a>
+        <a href="projects.html" class="active" aria-current="page">Projects</a>
+        <a href="redesign.html#contact" data-page="Contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="clip">
+      <div class="page-head wrap">
+        <a href="redesign.html" class="mono in" style="--i:0" data-page="Home" data-cursor="BACK">← Home</a>
+        <h1 class="giant" aria-label="Projects" data-tilt><span class="row in" style="--i:1" data-split data-z="50">Projects</span></h1>
+        <div class="head-sub">
+          <p class="in" style="--i:2"><b id="count">19</b> things I've built, from compilers to small tools. Every row opens its source code.</p>
+          <div class="filters in" style="--i:3" role="group" aria-label="Filter projects">
+            <button type="button" data-filter="all" aria-pressed="true" data-magnetic>All<sup></sup></button>
+            <button type="button" data-filter="lang" aria-pressed="false" data-magnetic>Languages<sup></sup></button>
+            <button type="button" data-filter="web" aria-pressed="false" data-magnetic>Web &amp; APIs<sup></sup></button>
+            <button type="button" data-filter="tool" aria-pressed="false" data-magnetic>Tools<sup></sup></button>
+            <button type="button" data-filter="game" aria-pressed="false" data-magnetic>Games<sup></sup></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="list-wrap wrap">
+      <ul class="projects">
+        <li class="reveal" data-cat="lang"><a href="https://github.com/Bennnto/CPile" target="_blank" rel="noopener"><span class="idx"></span><span class="pname" data-cube>CPile</span><span class="pdesc">Transpiles type-annotated Python into clean, readable C</span><span class="pstack">Python · C · AST</span><svg class="parr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+        <li class="reveal" data-cat="lang"><a href="https://github.com/Bennnto/Stkt" target="_blank" rel="noopener"><span class="idx"></span><span class="pname" data-cube>Stkt</span><span class="pdesc">Statically typed, self-hosted programming language</span><span class="pstack">Python · Lexer · AST</span><svg class="parr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+        <li class="reveal" data-cat="lang"><a href="https://github.com/Bennnto/GAFF" target="_blank" rel="noopener"><span class="idx"></span><span class="pname" data-cube>GAFF</span><span class="pdesc">Compiled language with its own lexer, parser and code generator</span><span class="pstack">C · Codegen</span><svg class="parr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+        <li class="reveal" data-cat="game"><a href="game.html" class="local" data-page="Glyphs" data-cursor="PLAY"><span class="idx"></span><span class="pname"><span data-cube>Glyphs</span><span class="badge">PLAY</span></span><span class="pdesc">Word-building puzzle on a 7×7 board, playable in the browser</span><span class="pstack">JavaScript · Web Audio</span><svg class="parr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li class="reveal" data-cat="web"><a href="https://codeberg.org/bennnto/Vault-API" target="_blank" rel="noopener"><span class="idx"></span><span class="pname" data-cube>Vault API</span><span class="pdesc">JWT-secured storage and data management REST API</span><span class="pstack">FastAPI · JWT</span><svg class="parr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+        <li class="reveal" data-cat="web"><a href="https://github.com/Bennnto/snippet_api" target="_blank" rel="noopener"><span class="idx"></span><span class="pname" data-cube>Snippet API</span><span class="pdesc">REST API for saving and managing code snippets</span><span class="pstack">FastAPI · PostgreSQL</span><svg class="parr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+        <li class="reveal" data-cat="web"><a href="https://github.com/Bennnto/shortener" target="_blank" rel="noopener"><span class="idx"></span><span class="pname" data-cube>Shortener</span><span class="pdesc">URL shortening API with a SQL backend</span><span class="pstack">FastAPI · SQLAlchemy</span><svg class="parr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+        <li class="reveal" data-cat="web"><a href="https://github.com/Bennnto/Django_User_Identity" target="_blank" rel="noopener"><span class="idx"></span><span class="pname" data-cube>Identity</span><span class="pdesc">Sign-up, login, logout and password reset</span><span class="pstack">Django · SQLite</span><svg class="parr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+        <li class="reveal" data-cat="web"><a href="https://github.com/Bennnto/tracking_calendar/tree/main" target="_blank" rel="noopener"><span class="idx"></span><span class="pname" data-cube>Calendar</span><span class="pdesc">Calendar and expense tracking dashboard</span><span class="pstack">Django · SQLite</span><svg class="parr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+        <li class="reveal" data-cat="tool"><a href="https://github.com/Bennnto/undercovered" target="_blank" rel="noopener"><span class="idx"></span><span class="pname" data-cube>Undercovered</span><span class="pdesc">Detects faces in video and blurs them in real time</span><span class="pstack">OpenCV · MediaPipe</span><svg class="parr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+        <li class="reveal" data-cat="tool"><a href="https://github.com/Bennnto/Weather" target="_blank" rel="noopener"><span class="idx"></span><span class="pname" data-cube>Weather</span><span class="pdesc">Desktop forecast app</span><span class="pstack">PyQt5 · OpenWeather</span><svg class="parr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+        <li class="reveal" data-cat="tool"><a href="https://github.com/Bennnto/Weather_forecast" target="_blank" rel="noopener"><span class="idx"></span><span class="pname" data-cube>Forecast</span><span class="pdesc">Real-time forecasts from an external weather API</span><span class="pstack">Python</span><svg class="parr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+        <li class="reveal" data-cat="tool"><a href="https://github.com/Bennnto/Pomodoro_Timer" target="_blank" rel="noopener"><span class="idx"></span><span class="pname" data-cube>Pomodoro</span><span class="pdesc">Focus timer with both CLI and GUI modes</span><span class="pstack">Python · tkinter</span><svg class="parr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+        <li class="reveal" data-cat="tool"><a href="https://github.com/Bennnto/Expense_tracker" target="_blank" rel="noopener"><span class="idx"></span><span class="pname" data-cube>Expenses</span><span class="pdesc">Command-line ledger that stores transactions as JSON</span><span class="pstack">Python · CLI</span><svg class="parr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+        <li class="reveal" data-cat="tool"><a href="https://github.com/Bennnto/Cli-Todo-list" target="_blank" rel="noopener"><span class="idx"></span><span class="pname" data-cube>Todo</span><span class="pdesc">Terminal task manager</span><span class="pstack">Python · CLI</span><svg class="parr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+        <li class="reveal" data-cat="tool"><a href="https://github.com/Bennnto/Python" target="_blank" rel="noopener"><span class="idx"></span><span class="pname" data-cube>Converter</span><span class="pdesc">CS50P project: GUI temperature converter</span><span class="pstack">Python · PyQt6</span><svg class="parr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+        <li class="reveal" data-cat="tool"><a href="https://github.com/bennnto" target="_blank" rel="noopener"><span class="idx"></span><span class="pname" data-cube>Inventory</span><span class="pdesc">Console inventory tracking and management</span><span class="pstack">.NET C#</span><svg class="parr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+        <li class="reveal" data-cat="tool"><a href="https://github.com/bennnto" target="_blank" rel="noopener"><span class="idx"></span><span class="pname" data-cube>Sysmon</span><span class="pdesc">Shell script that prints macOS hardware metrics</span><span class="pstack">Bash</span><svg class="parr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+        <li class="reveal" data-cat="tool"><a href="https://github.com/bennnto" target="_blank" rel="noopener"><span class="idx"></span><span class="pname" data-cube>Bookmarks</span><span class="pdesc">Self-hosted browser bookmark dashboard</span><span class="pstack">HTML · CSS · JS</span><svg class="parr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
+      </ul>
+    </div>
+
+    <div class="wrap">
+      <div class="end reveal">
+        <h2>Like something?</h2>
+        <a class="pill solid" href="redesign.html#contact" data-page="Contact" data-magnetic>Get in touch <span class="arr">→</span></a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap mono"><span>© 2026 Vissarut Promkaew</span><a href="https://github.com/bennnto" target="_blank" rel="noopener">GitHub ↗</a></div>
+  </footer>
+
+  <script src="site.js"></script>
+</body>
+</html>

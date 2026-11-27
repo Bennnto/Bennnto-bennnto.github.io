@@ -3,130 +3,129 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>document.documentElement.classList.add("js")</script>
+  <script>
+    document.documentElement.classList.add('js');
+    try { if (sessionStorage.getItem('arrive')) { document.documentElement.classList.add('arrive'); sessionStorage.removeItem('arrive'); } } catch (e) {}
+  </script>
   <title>Ben Vissarut</title>
-  <meta name="description" content="Ben Vissarut Promkaew: developer in Toronto building languages, compilers and APIs." />
+  <meta name="description" content="Ben Vissarut Promkaew: developer in Toronto building programming languages, compilers and APIs." />
   <meta property="og:title" content="Ben Vissarut" />
+  <meta property="og:description" content="Developer in Toronto building programming languages, compilers and APIs." />
   <meta property="og:url" content="https://bennnnto.me" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
   <style>
-    :root {
-      --sans: 'Outfit', system-ui, sans-serif;
-      --mono: 'IBM Plex Mono', ui-monospace, monospace;
-      --bg: #FAF9F6; --ink: #111; --ink-2: #6B6A66; --line: #E4E1DA; --hover: #F0EEE8; --accent: #EA580C;
-      --ease: cubic-bezier(.2,.8,.2,1);
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) { --bg: #0B0B0D; --ink: #F4F2ED; --ink-2: #8D8D95; --line: #222228; --hover: #16161A; --accent: #F97316; }
-    }
-    :root[data-theme="dark"] { --bg: #0B0B0D; --ink: #F4F2ED; --ink-2: #8D8D95; --line: #222228; --hover: #16161A; --accent: #F97316; }
+    .hero { min-height: 100svh; display: grid; grid-template-rows: 1fr auto; padding-block: 110px 32px; }
+    .hero-main { align-self: center; }
+    .giant { margin-top: 26px; }
+    .giant .row.two { padding-left: clamp(16px, 9vw, 180px); }
+    .hero-sub { margin-top: 40px; display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; transform-style: preserve-3d; }
+    .hero-sub p { max-width: 26em; font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.5; color: var(--ink-2); }
+    #rot { color: var(--accent); font-family: var(--mono); font-size: .9em; }
+    .ctas { display: flex; gap: 10px; flex-wrap: wrap; transform-style: preserve-3d; }
+    .meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .meta .down { animation: nudge 1.8s var(--ease) infinite; display: inline-block; }
+    @keyframes nudge { 50% { transform: translateY(4px); } }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; min-height: 100vh; overflow-x: hidden; transition: background .4s, color .4s; }
-    a { color: inherit; text-decoration: none; }
-    ::selection { background: var(--accent); color: #fff; }
-
-    /* Soft drifting glow behind everything */
-    .glow { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-    .glow span { position: absolute; width: 520px; height: 520px; border-radius: 50%; filter: blur(90px); opacity: .22; background: var(--accent); }
-    .glow span:nth-child(1) { top: -180px; right: -120px; animation: drift1 18s ease-in-out infinite alternate; }
-    .glow span:nth-child(2) { bottom: -240px; left: -200px; opacity: .12; animation: drift2 22s ease-in-out infinite alternate; }
-    @keyframes drift1 { to { transform: translate(-140px, 120px) scale(1.15); } }
-    @keyframes drift2 { to { transform: translate(160px, -100px) scale(.9); } }
-
-    main { max-width: 620px; margin: 0 auto; padding: clamp(28px, 6vw, 56px) 16px 48px; }
-    .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: clamp(64px, 14vh, 128px); }
-    .mark { width: 22px; height: 22px; color: var(--accent); transition: transform .8s var(--ease); }
-    .mark:hover { transform: rotate(180deg); }
-    .toggle { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: transform .5s var(--ease), border-color .2s; }
-    .toggle:hover { border-color: var(--ink-2); transform: rotate(180deg); }
-
-    h1 { font-size: clamp(2.6rem, 9vw, 4.2rem); font-weight: 800; letter-spacing: -0.045em; line-height: .95; }
-    h1 .dot { color: var(--accent); display: inline-block; animation: bob 2.4s ease-in-out infinite; }
-    @keyframes bob { 50% { transform: translateY(-6px); } }
-    .intro { margin-top: 20px; font-size: 1.15rem; line-height: 1.5; color: var(--ink-2); max-width: 30em; }
-    .intro b { color: var(--ink); font-weight: 500; }
-    .status { display: inline-flex; align-items: center; gap: 8px; margin-top: 24px; font-family: var(--mono); font-size: .78rem; color: var(--ink-2); }
-    .status i { width: 7px; height: 7px; border-radius: 50%; background: #22C55E; animation: ping 2s ease-out infinite; }
-    @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.5); } 100% { box-shadow: 0 0 0 10px rgba(34,197,94,0); } }
-
-    h2 { margin: 64px 0 10px; font-family: var(--mono); font-weight: 400; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
-
-    /* Link rows */
-    .links { list-style: none; border-top: 1px solid var(--line); }
-    .links li { border-bottom: 1px solid var(--line); }
-    .links a { position: relative; display: flex; align-items: center; gap: 16px; padding: 18px 8px; overflow: hidden; isolation: isolate; }
-    .links a::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--hover); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
-    .links a:hover::before, .links a:focus-visible::before { transform: scaleX(1); }
-    .links a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-    .name { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.01em; transition: transform .35s var(--ease), color .2s; }
-    .what { color: var(--ink-2); font-size: .95rem; margin-left: auto; text-align: right; transition: transform .35s var(--ease); }
-    .arrow { width: 18px; flex-shrink: 0; color: var(--ink-2); transition: transform .35s var(--ease), color .2s; }
-    .links a:hover .name { transform: translateX(8px); color: var(--accent); }
-    .links a:hover .what { transform: translateX(-4px); }
-    .links a:hover .arrow { transform: translate(3px, -3px); color: var(--accent); }
-    .links a.internal:hover .arrow { transform: translateX(5px); }
-    .links a.down:hover .arrow { transform: translateY(4px); }
-    .badge { font-family: var(--mono); font-size: .65rem; text-transform: uppercase; letter-spacing: .06em; padding: 2px 7px; border-radius: 99px; background: var(--accent); color: #fff; }
-
-    footer { margin-top: 72px; font-family: var(--mono); font-size: .72rem; color: var(--ink-2); display: flex; justify-content: space-between; }
-
-    /* Entrance: staggered fade-up */
-    .js .in { opacity: 0; transform: translateY(18px); filter: blur(4px); animation: up .9s var(--ease) forwards; animation-delay: calc(var(--i, 0) * 70ms); }
-    @keyframes up { to { opacity: 1; transform: none; filter: none; } }
-
-    @media (max-width: 480px) { .what { display: none; } .links .arrow { margin-left: auto; } }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before { animation: none !important; transition: none !important; }
-      .js .in { opacity: 1; transform: none; filter: none; }
-    }
+    /* One big link to the projects page */
+    .to-projects { display: block; position: relative; border-block: 1px solid var(--ink); padding: clamp(28px, 5vw, 56px) 0; overflow: hidden; isolation: isolate; }
+    .to-projects::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--accent); transform: scaleY(0); transform-origin: bottom; transition: transform .6s var(--ease); }
+    .to-projects:hover::before { transform: scaleY(1); }
+    .tp-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .tp-title { font-weight: 900; font-size: clamp(2.6rem, 10vw, 8.5rem); letter-spacing: -0.06em; line-height: .85; text-transform: uppercase; transition: color .3s, transform .6s var(--ease); }
+    .tp-title sup { font-family: var(--mono); font-weight: 400; font-size: .16em; letter-spacing: 0; vertical-align: top; margin-left: .2em; color: var(--accent); transition: color .3s; }
+    .tp-arrow { flex-shrink: 0; width: clamp(48px, 8vw, 96px); height: clamp(48px, 8vw, 96px); border-radius: 50%; border: 1px solid var(--ink); display: grid; place-items: center; transition: transform .6s var(--ease), background .3s, border-color .3s, color .3s; }
+    .tp-arrow svg { width: 40%; height: 40%; }
+    .tp-names { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 22px; transition: color .3s; }
+    .to-projects:hover .tp-title { color: var(--white); transform: translateX(14px); }
+    .to-projects:hover .tp-title sup, .to-projects:hover .tp-names { color: var(--white); }
+    .to-projects:hover .tp-arrow { transform: rotate(-45deg); background: var(--white); border-color: var(--white); color: var(--accent); }
   </style>
 </head>
 <body>
-  <div class="glow" aria-hidden="true"><span></span><span></span></div>
+  <header>
+    <div class="wrap bar">
+      <a href="#top" class="brand" aria-label="Ben Vissarut, back to top">Ben Vissarut<i></i></a>
+      <nav aria-label="Main">
+        <a href="#top" class="active nav-home">Home</a>
+        <a href="projects.html" data-page="Projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
 
-  <main>
-    <div class="top in">
-      <svg class="mark" viewBox="0 0 24 24" fill="none" role="img" aria-label="Ben Vissarut"><path d="M12 2L22 12L12 22L2 12Z" stroke="currentColor" stroke-width="2.5"/><path d="M12 8.5L15.5 12L12 15.5L8.5 12Z" fill="currentColor"/></svg>
-      <button class="toggle" id="toggle" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+  <main id="top">
+    <!-- HERO -->
+    <div class="clip">
+      <div class="hero wrap">
+        <div class="hero-main">
+          <p class="mono status in" style="--i:0"><i></i>Open to junior developer roles</p>
+          <h1 class="giant" aria-label="Ben Vissarut" data-tilt>
+            <span class="row in" style="--i:1" data-split data-z="40">Ben</span>
+            <span class="row two in" style="--i:2" data-split data-z="70">Vissa<span class="hollow">rut</span></span>
+          </h1>
+          <div class="hero-sub">
+            <p class="in" style="--i:3">Developer in Toronto who builds <span id="rot" data-words="programming languages|compilers|REST APIs|browser games">programming languages</span>.</p>
+            <div class="ctas in" style="--i:4">
+              <a class="pill solid" href="projects.html" data-page="Projects" data-magnetic data-cursor="VIEW">View projects <span class="arr">→</span></a>
+              <a class="pill line" href="#contact" data-magnetic>Contact</a>
+            </div>
+          </div>
+        </div>
+        <div class="meta mono in" style="--i:5">
+          <span>43.65°N / 79.38°W</span>
+          <span>Toronto <span id="clock">--:--</span></span>
+          <span>Scroll <span class="down">↓</span></span>
+        </div>
+      </div>
     </div>
 
-    <h1 class="in" style="--i:1">Ben<br>Vissarut<span class="dot">.</span></h1>
-    <p class="intro in" style="--i:2">Developer in Toronto. I build <b>programming languages</b>, <b>compilers</b> and <b>APIs</b>.</p>
-    <div class="status in" style="--i:3"><i></i>Open to junior developer roles</div>
+    <!-- LINK TO PROJECTS PAGE -->
+    <section style="padding-bottom: 0">
+      <div class="wrap reveal">
+        <a class="to-projects" href="projects.html" data-page="Projects" data-cursor="VIEW">
+          <div class="tp-row">
+            <span class="tp-title">Projects<sup>19</sup></span>
+            <span class="tp-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          </div>
+          <div class="tp-names mono"><span>CPile</span><span>Stkt</span><span>GAFF</span><span>Glyphs</span><span>Vault API</span><span>+14 more</span></div>
+        </a>
+      </div>
+    </section>
 
-    <h2 class="in" style="--i:4">Work</h2>
-    <ul class="links">
-      <li class="in" style="--i:5"><a href="https://github.com/Bennnto/CPile" target="_blank" rel="noopener"><span class="name">CPile</span><span class="what">Python → C transpiler</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
-      <li class="in" style="--i:6"><a href="https://github.com/Bennnto/Stkt" target="_blank" rel="noopener"><span class="name">Stkt</span><span class="what">Statically typed language</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
-      <li class="in" style="--i:7"><a href="https://github.com/Bennnto/GAFF" target="_blank" rel="noopener"><span class="name">GAFF</span><span class="what">Compiler written in C</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
-      <li class="in" style="--i:8"><a href="game.html" class="internal"><span class="name">GLYPHS</span><span class="badge">Play</span><span class="what">Word puzzle game</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-      <li class="in" style="--i:9"><a href="https://github.com/bennnto?tab=repositories" target="_blank" rel="noopener"><span class="name">All projects</span><span class="what">APIs, tools &amp; apps</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
-    </ul>
-
-    <h2 class="in" style="--i:10">Contact</h2>
-    <ul class="links">
-      <li class="in" style="--i:11"><a href="mailto:ben.promkaew@icloud.com"><span class="name">Email</span><span class="what">ben.promkaew@icloud.com</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
-      <li class="in" style="--i:12"><a href="https://github.com/bennnto" target="_blank" rel="noopener"><span class="name">GitHub</span><span class="what">@bennnto</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
-      <li class="in" style="--i:13"><a href="https://www.linkedin.com/in/vissarutp/" target="_blank" rel="noopener"><span class="name">LinkedIn</span><span class="what">in/vissarutp</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></li>
-      <li class="in" style="--i:14"><a href="resume.pdf" download class="down"><span class="name">Resume</span><span class="what">PDF</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a></li>
-    </ul>
-
-    <footer class="in" style="--i:15"><span>© 2026 Vissarut Promkaew</span><span>Toronto, ON</span></footer>
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div><p class="mono">Contact</p><h2>Say hello</h2></div>
+          <p class="mono">Open to junior roles &amp; internships</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-body">
+            <p class="mono">Email</p>
+            <a class="email" id="email" href="mailto:ben.promkaew@icloud.com" data-cursor="MAIL">ben.promkaew@icloud.com</a>
+            <div class="actions">
+              <a class="pill solid" href="mailto:ben.promkaew@icloud.com" data-magnetic>Send an email <span class="arr">→</span></a>
+              <button class="pill line" id="copy" type="button" data-magnetic>Copy address</button>
+            </div>
+          </div>
+          <div class="info">
+            <div><span class="mono">Based in</span><strong>Toronto, ON</strong></div>
+            <a href="https://github.com/bennnto" target="_blank" rel="noopener"><span class="mono">GitHub</span><strong>@bennnto <span>↗</span></strong></a>
+            <a href="https://www.linkedin.com/in/vissarutp/" target="_blank" rel="noopener"><span class="mono">LinkedIn</span><strong>vissarutp <span>↗</span></strong></a>
+            <a href="resume.pdf" download data-cursor="SAVE"><span class="mono">Resume</span><strong>PDF <span>↓</span></strong></a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <script>
-    (function () {
-      const root = document.documentElement;
-      try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch (e) {}
-      document.getElementById('toggle').addEventListener('click', () => {
-        const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-        root.dataset.theme = dark ? 'light' : 'dark';
-        try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
-      });
-    })();
-  </script>
+  <footer>
+    <div class="wrap mono"><span>© 2026 Vissarut Promkaew</span><a href="#top">Back to top ↑</a></div>
+  </footer>
+
+  <script src="site.js"></script>
 </body>
 </html>
