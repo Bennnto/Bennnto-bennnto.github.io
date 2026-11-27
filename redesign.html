@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ben Vissarut Promkaew</title>
+  <meta name="description" content="Ben Vissarut Promkaew: Toronto developer building programming languages, compilers and backend APIs." />
+  <meta property="og:title" content="Ben Vissarut Promkaew" />
+  <meta property="og:description" content="Toronto developer building programming languages, compilers and backend APIs." />
+  <meta property="og:url" content="https://bennnnto.me" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sans: 'Outfit', system-ui, sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --bg: #FAF9F6; --bg-2: #F1EFEA; --ink: #111111; --ink-2: #4A4A4A; --ink-3: #85847F;
+      --line: #111111; --line-soft: #D8D5CE; --accent: #EA580C; --accent-ink: #fff;
+      --max: 1120px; --gutter: clamp(16px, 4vw, 40px);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0B0B0D; --bg-2: #141417; --ink: #F4F2ED; --ink-2: #A9A9B1; --ink-3: #6B6B73;
+        --line: #F4F2ED; --line-soft: #2A2A31; --accent: #F97316; --accent-ink: #0B0B0D;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0B0B0D; --bg-2: #141417; --ink: #F4F2ED; --ink-2: #A9A9B1; --ink-3: #6B6B73;
+      --line: #F4F2ED; --line-soft: #2A2A31; --accent: #F97316; --accent-ink: #0B0B0D;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    ::selection { background: var(--accent); color: var(--accent-ink); }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+    .mono { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-3); }
+
+    /* Header */
+    header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line-soft); }
+    .bar { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+    .logo { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-weight: 500; text-decoration: none; font-size: 0.9rem; }
+    .logo svg { width: 16px; height: 16px; color: var(--accent); }
+    nav { display: flex; gap: clamp(12px, 3vw, 28px); font-size: 0.92rem; }
+    nav a { text-decoration: none; color: var(--ink-2); }
+    nav a:hover { color: var(--ink); }
+    .toggle { display: grid; place-items: center; background: none; border: 1px solid var(--line-soft); color: var(--ink); width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 0.95rem; flex-shrink: 0; }
+    @media (max-width: 640px) { nav .hide-sm { display: none; } }
+
+    /* Hero */
+    .hero { padding: clamp(56px, 10vw, 120px) 0 clamp(48px, 7vw, 88px); border-bottom: 1px solid var(--line); }
+    .hero-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: end; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent); }
+    h1 { font-size: clamp(2.3rem, 5vw, 3.9rem); font-weight: 800; line-height: 1; letter-spacing: -0.04em; }
+    h1 em { font-style: normal; color: var(--accent); }
+    .lede { margin-top: 24px; font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--ink-2); max-width: 34em; }
+    .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; font-family: var(--mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; text-decoration: none; border: 1.5px solid var(--line); transition: transform .15s, box-shadow .15s; }
+    .btn.primary { background: var(--ink); color: var(--bg); }
+    .btn:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--accent); }
+
+    /* Pipeline visual */
+    .pipeline { border: 1.5px solid var(--line); background: var(--bg-2); padding: 20px; font-family: var(--mono); font-size: 0.8rem; }
+    .pipeline-head { display: flex; justify-content: space-between; color: var(--ink-3); margin-bottom: 16px; font-size: 0.72rem; }
+    .stage { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px dashed var(--line-soft); }
+    .stage:first-of-type { border-top: 0; }
+    .stage .n { color: var(--ink-3); }
+    .stage .who { display: flex; gap: 4px; }
+    .chip { font-size: 0.65rem; padding: 2px 6px; border: 1px solid var(--line-soft); color: var(--ink-2); }
+    .stage.on { color: var(--accent); }
+    .stage.on .chip { border-color: var(--accent); color: var(--accent); }
+
+    /* Sections */
+    section { padding: clamp(56px, 8vw, 96px) 0; border-bottom: 1px solid var(--line-soft); }
+    .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 36px; flex-wrap: wrap; }
+    h2 { font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1.05; }
+
+    /* Featured work */
+    .work { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: 1.5px solid var(--line); border-left: 1.5px solid var(--line); }
+    .card { position: relative; padding: clamp(24px, 3vw, 36px); border-right: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line); display: flex; flex-direction: column; gap: 14px; min-height: 280px; text-decoration: none; transition: background .2s; }
+    .card:hover { background: var(--bg-2); }
+    .card:hover .arrow { transform: translate(3px, -3px); color: var(--accent); }
+    .card-top { display: flex; justify-content: space-between; }
+    .arrow { font-size: 1.3rem; transition: transform .2s, color .2s; }
+    .card h3 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+    .card p { color: var(--ink-2); max-width: 32em; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+    .tag { font-family: var(--mono); font-size: 0.7rem; padding: 3px 8px; border: 1px solid var(--line-soft); color: var(--ink-2); }
+    .card.play { background: var(--accent); color: var(--accent-ink); }
+    .card.play p, .card.play .mono { color: color-mix(in srgb, var(--accent-ink) 80%, transparent); }
+    .card.play .tag { border-color: color-mix(in srgb, var(--accent-ink) 40%, transparent); color: var(--accent-ink); }
+    .card.play:hover { background: color-mix(in srgb, var(--accent) 88%, var(--ink)); }
+    .card.play:hover .arrow { color: var(--accent-ink); }
+    .card.play .tiles { display: flex; gap: 6px; }
+    .card.play .tiles span { width: 34px; height: 34px; display: grid; place-items: center; background: var(--accent-ink); color: var(--accent); font-weight: 800; font-size: 1.05rem; box-shadow: 2px 2px 0 color-mix(in srgb, var(--ink) 40%, transparent); }
+
+    /* Project index */
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filters button { font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: .04em; padding: 6px 12px; background: none; color: var(--ink-2); border: 1px solid var(--line-soft); cursor: pointer; }
+    .filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .index { list-style: none; border-top: 1.5px solid var(--line); }
+    .index li { border-bottom: 1px solid var(--line-soft); }
+    .index a { display: grid; grid-template-columns: 1.1fr 2fr 1.2fr 20px; gap: 16px; align-items: baseline; padding: 16px 4px; text-decoration: none; transition: background .15s, padding .15s; }
+    .index a:hover { background: var(--bg-2); padding-left: 12px; }
+    .index a:hover .go { color: var(--accent); }
+    .index .name { font-weight: 600; }
+    .index .desc { color: var(--ink-2); font-size: 0.95rem; }
+    .index .stack { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-3); }
+    .index .go { color: var(--ink-3); }
+    .index li[hidden] { display: none; }
+    @media (max-width: 720px) {
+      .index a { grid-template-columns: 1fr 20px; gap: 4px 12px; }
+      .index .desc, .index .stack { grid-column: 1; }
+      .index .go { grid-row: 1; grid-column: 2; }
+    }
+
+    /* About */
+    .about { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(32px, 6vw, 80px); }
+    .about p { color: var(--ink-2); font-size: 1.05rem; }
+    .about p + p { margin-top: 14px; }
+    .about strong { color: var(--ink); font-weight: 600; }
+    .path { list-style: none; position: relative; }
+    .path li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
+    .path li:first-child { border-top: 1.5px solid var(--line); }
+    .path .when { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-3); padding-top: 3px; }
+    .path .what { font-weight: 600; }
+    .path .where { color: var(--ink-2); font-size: 0.92rem; }
+    .path li.now .when { color: var(--accent); }
+    .skills { margin-top: 32px; display: grid; gap: 14px; }
+    .skills > div { display: grid; grid-template-columns: 80px 1fr; gap: 12px; align-items: baseline; }
+
+    /* Contact */
+    .contact { padding-bottom: clamp(40px, 6vw, 64px); border-bottom: 0; }
+    .big-mail { display: inline-block; font-size: clamp(1.6rem, 5.5vw, 4rem); font-weight: 800; letter-spacing: -0.04em; text-decoration: none; line-height: 1.05; border-bottom: 4px solid var(--accent); word-break: break-all; }
+    .big-mail:hover { color: var(--accent); }
+    .links { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 36px; }
+    .links a { font-family: var(--mono); font-size: 0.85rem; text-decoration: none; color: var(--ink-2); }
+    .links a:hover { color: var(--accent); }
+    footer { padding: 24px 0 40px; border-top: 1px solid var(--line-soft); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+    @media (max-width: 860px) {
+      .hero-grid, .about { grid-template-columns: 1fr; }
+      .work { grid-template-columns: 1fr; }
+      .card { min-height: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a href="#top" class="logo">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L22 12L12 22L2 12Z" stroke="currentColor" stroke-width="2.5"/><path d="M12 8.5L15.5 12L12 15.5L8.5 12Z" fill="currentColor"/></svg>
+      bennnnto
+    </a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#index" class="hide-sm">Index</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="toggle" id="toggle" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow"><span class="dot"></span><span class="mono">Toronto, ON · Open to junior dev roles</span></div>
+        <h1>I build programming languages, compilers <em>&amp;</em> the APIs around them.</h1>
+        <p class="lede">I'm Ben Vissarut Promkaew, a Computer Programming student at George Brown College. Before code, I spent five years in aviation maintenance and fintech compliance, so I care about precision.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#work">See selected work ↓</a>
+          <a class="btn" href="resume.pdf" download>Resume PDF</a>
+        </div>
+      </div>
+
+      <div class="pipeline" aria-label="Compiler pipeline covered by my language projects">
+        <div class="pipeline-head"><span>// compile_pipeline</span><span id="pipe-status">RUNNING</span></div>
+        <div class="stage" data-i="0"><span class="n">01</span><span>Lexer → tokens</span><span class="who"><span class="chip">GAFF</span><span class="chip">STKT</span></span></div>
+        <div class="stage" data-i="1"><span class="n">02</span><span>Parser → AST</span><span class="who"><span class="chip">GAFF</span><span class="chip">STKT</span><span class="chip">CPILE</span></span></div>
+        <div class="stage" data-i="2"><span class="n">03</span><span>Type checking</span><span class="who"><span class="chip">STKT</span><span class="chip">CPILE</span></span></div>
+        <div class="stage" data-i="3"><span class="n">04</span><span>Codegen → C</span><span class="who"><span class="chip">GAFF</span><span class="chip">CPILE</span></span></div>
+        <div class="stage" data-i="4"><span class="n">05</span><span>Native binary</span><span class="who"><span class="chip">✓</span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SELECTED WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head"><h2>Selected work</h2><span class="mono">04 projects</span></div>
+      <div class="work">
+        <a class="card" href="https://github.com/Bennnto/CPile" target="_blank" rel="noopener">
+          <div class="card-top"><span class="mono">01 / Transpiler</span><span class="arrow">↗</span></div>
+          <h3>CPile</h3>
+          <p>Turns type-annotated Python into clean, readable C, then compiles it for native performance.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">C</span><span class="tag">AST</span><span class="tag">Type safety</span></div>
+        </a>
+        <a class="card" href="https://github.com/Bennnto/Stkt" target="_blank" rel="noopener">
+          <div class="card-top"><span class="mono">02 / Language</span><span class="arrow">↗</span></div>
+          <h3>Stkt</h3>
+          <p>A statically typed, self-hosted language designed for clarity, safety and performance.</p>
+          <div class="tags"><span class="tag">Python</span><span class="tag">Lexical analysis</span><span class="tag">AST interpreter</span></div>
+        </a>
+        <a class="card" href="https://github.com/Bennnto/GAFF" target="_blank" rel="noopener">
+          <div class="card-top"><span class="mono">03 / Compiler</span><span class="arrow">↗</span></div>
+          <h3>GAFF</h3>
+          <p>A statically typed compiled language written in C, with its own lexer, AST parser and native code generation.</p>
+          <div class="tags"><span class="tag">C</span><span class="tag">Lexer</span><span class="tag">Parser</span><span class="tag">Codegen</span></div>
+        </a>
+        <a class="card play" href="game.html">
+          <div class="card-top"><span class="mono">04 / Playable</span><span class="arrow">→</span></div>
+          <div class="tiles" aria-hidden="true"><span>G</span><span>L</span><span>Y</span><span>P</span><span>H</span><span>S</span></div>
+          <p>A tactile word-building puzzle on a 7×7 board, with digraph tiles, modifiers and a 240K-word dictionary. Play it in your browser.</p>
+          <div class="tags"><span class="tag">JavaScript</span><span class="tag">Web Audio</span><span class="tag">Game design</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECT INDEX -->
+  <section id="index">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Everything else</h2>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button aria-pressed="true" data-f="all">All</button>
+          <button aria-pressed="false" data-f="api">APIs &amp; web</button>
+          <button aria-pressed="false" data-f="tool">Tools &amp; apps</button>
+        </div>
+      </div>
+      <ul class="index">
+        <li data-c="api"><a href="https://codeberg.org/bennnto/Vault-API" target="_blank" rel="noopener"><span class="name">Vault API</span><span class="desc">JWT-secured storage and data management REST API</span><span class="stack">FastAPI · JWT · SQLAlchemy</span><span class="go">↗</span></a></li>
+        <li data-c="api"><a href="https://github.com/Bennnto/snippet_api" target="_blank" rel="noopener"><span class="name">Snippet API</span><span class="desc">REST API for managing code snippets</span><span class="stack">FastAPI · PostgreSQL</span><span class="go">↗</span></a></li>
+        <li data-c="api"><a href="https://github.com/Bennnto/shortener" target="_blank" rel="noopener"><span class="name">URL Shortener</span><span class="desc">Link shortening API with a SQL backend</span><span class="stack">FastAPI · SQLAlchemy</span><span class="go">↗</span></a></li>
+        <li data-c="api"><a href="https://github.com/Bennnto/Django_User_Identity" target="_blank" rel="noopener"><span class="name">Django User Identity</span><span class="desc">Registration, login and password reset</span><span class="stack">Django · SQLite</span><span class="go">↗</span></a></li>
+        <li data-c="api"><a href="https://github.com/Bennnto/tracking_calendar/tree/main" target="_blank" rel="noopener"><span class="name">Tracking Calendar</span><span class="desc">Calendar and expense tracking dashboard</span><span class="stack">Django · SQLite</span><span class="go">↗</span></a></li>
+        <li data-c="tool"><a href="https://github.com/Bennnto/undercovered" target="_blank" rel="noopener"><span class="name">Undercovered</span><span class="desc">Real-time face detection and blurring in video</span><span class="stack">OpenCV · MediaPipe</span><span class="go">↗</span></a></li>
+        <li data-c="tool"><a href="https://github.com/Bennnto/Weather" target="_blank" rel="noopener"><span class="name">Weather</span><span class="desc">Desktop forecast app</span><span class="stack">PyQt5 · OpenWeather</span><span class="go">↗</span></a></li>
+        <li data-c="tool"><a href="https://github.com/Bennnto/Pomodoro_Timer" target="_blank" rel="noopener"><span class="name">Pomodoro Timer</span><span class="desc">Interval timer with CLI and GUI modes</span><span class="stack">Python · tkinter</span><span class="go">↗</span></a></li>
+        <li data-c="tool"><a href="https://github.com/Bennnto/Expense_tracker" target="_blank" rel="noopener"><span class="name">Expense Tracker</span><span class="desc">CLI ledger stored as JSON</span><span class="stack">Python · CLI</span><span class="go">↗</span></a></li>
+        <li data-c="tool"><a href="https://github.com/Bennnto/Cli-Todo-list" target="_blank" rel="noopener"><span class="name">CLI Todo</span><span class="desc">Terminal task manager</span><span class="stack">Python · CLI</span><span class="go">↗</span></a></li>
+        <li data-c="tool"><a href="https://github.com/bennnto" target="_blank" rel="noopener"><span class="name">Inventory Console</span><span class="desc">Console inventory management</span><span class="stack">.NET C#</span><span class="go">↗</span></a></li>
+        <li data-c="tool"><a href="https://github.com/bennnto" target="_blank" rel="noopener"><span class="name">System Monitor</span><span class="desc">Prints macOS hardware metrics</span><span class="stack">Bash</span><span class="go">↗</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2>From aircraft cabins to compilers.</h2>
+        <p style="margin-top:20px">I started in <strong>aviation electronics</strong>, inspecting cabins and flight decks overnight for Bangkok Airways. Then I moved into <strong>fintech compliance</strong>, reviewing 70 to 100 accounts a day against AML rules at Bitkub and assessing credit risk at American Express.</p>
+        <p>Both jobs were about systems that can't be wrong. Now I build them: language tooling, typed backends and small, well-tested utilities.</p>
+        <div class="skills">
+          <div><span class="mono">Code</span><div class="tags"><span class="tag">Python</span><span class="tag">C</span><span class="tag">C#</span><span class="tag">JavaScript</span><span class="tag">Java</span><span class="tag">Bash</span></div></div>
+          <div><span class="mono">Stack</span><div class="tags"><span class="tag">FastAPI</span><span class="tag">Django</span><span class="tag">SQLAlchemy</span><span class="tag">PostgreSQL</span><span class="tag">Git</span></div></div>
+          <div><span class="mono">Speak</span><div class="tags"><span class="tag">English</span><span class="tag">Thai</span></div></div>
+        </div>
+      </div>
+      <ol class="path" aria-label="Career path">
+        <li class="now"><span class="when">2024 → now</span><div><div class="what">Diploma, Computer Programming</div><div class="where">George Brown College · Toronto</div></div></li>
+        <li><span class="when">2023 → 2025</span><div><div class="what">Caller</div><div class="where">Silom Thai Bistro · Toronto</div></div></li>
+        <li><span class="when">2022 → 2023</span><div><div class="what">Global New Account Specialist</div><div class="where">American Express · Bangkok</div></div></li>
+        <li><span class="when">2021 → 2022</span><div><div class="what">KYC Associate</div><div class="where">Bitkub Online · Bangkok</div></div></li>
+        <li><span class="when">2018 → 2020</span><div><div class="what">Cabin Mechanic</div><div class="where">Bangkok Airways · Bangkok</div></div></li>
+        <li><span class="when">2018</span><div><div class="what">Diploma, Aircraft Technology (Avionics)</div><div class="where">Civil Aviation Training Center · Bangkok</div></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <p class="mono" style="margin-bottom:18px">Say hello</p>
+      <a class="big-mail" href="mailto:ben.promkaew@icloud.com">ben.promkaew@icloud.com</a>
+      <div class="links">
+        <a href="https://github.com/bennnto" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="https://www.linkedin.com/in/vissarutp/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://codeberg.org/bennnto" target="_blank" rel="noopener">Codeberg ↗</a>
+        <a href="resume.pdf" download>Resume PDF ↓</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span class="mono">© 2026 Vissarut Promkaew</span>
+  <span class="mono">Built by hand in Toronto</span>
+</footer>
+
+<script>
+  // Theme toggle (remembered per browser)
+  (function () {
+    const root = document.documentElement;
+    try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch (e) {}
+    document.getElementById('toggle').addEventListener('click', () => {
+      const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+      root.dataset.theme = dark ? 'light' : 'dark';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+    });
+  })();
+
+  // Pipeline animation: step through stages
+  (function () {
+    const stages = [...document.querySelectorAll('.stage')];
+    const status = document.getElementById('pipe-status');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { stages.forEach(s => s.classList.add('on')); status.textContent = 'OK'; return; }
+    let i = 0;
+    setInterval(() => {
+      stages.forEach((s, j) => s.classList.toggle('on', j === i));
+      status.textContent = i === stages.length - 1 ? 'BUILD OK' : 'RUNNING';
+      i = (i + 1) % stages.length;
+    }, 1100);
+  })();
+
+  // Project index filter
+  (function () {
+    const btns = document.querySelectorAll('.filters button');
+    const items = document.querySelectorAll('.index li');
+    btns.forEach(b => b.addEventListener('click', () => {
+      btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+      items.forEach(li => li.hidden = b.dataset.f !== 'all' && li.dataset.c !== b.dataset.f);
+    }));
+  })();
+</script>
+</body>
+</html>
