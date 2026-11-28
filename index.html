@@ -38,8 +38,10 @@
     }
 
     /* The token field: words of Ben's world floating in 3D, turned by scrolling */
-    .field { position: relative; height: 320vh; background: #0E0E0E; color: #F2F2F0; }
-    .field .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+    /* Long scroll: the space turns, then the camera flies through it and the room fades to the next section's grey */
+    .field { position: relative; height: 600vh; background: #0E0E0E; color: #F2F2F0; }
+    .field .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #0E0E0E; }
+    .field .handoff { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 16px; color: var(--ink); font-size: clamp(3rem, 10vw, 9.5rem); opacity: 0; pointer-events: none; }
     .field canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
     .field .stack { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: left; font-weight: 500; letter-spacing: -0.05em; line-height: .9; font-size: clamp(2.6rem, 6vw, 5.4rem); pointer-events: none; }
     .field .stack span { display: block; }
@@ -84,7 +86,7 @@
 </head>
 <body>
   <div class="loader" id="loader" aria-hidden="true">
-    <div class="line"><span>Code is read</span><span>token</span><span>by</span><span>token</span></div>
+    <div class="line"><span>Hello, I'm Ben Vissarut</span><span>Developer</span><span>Toronto</span><span>2026</span></div>
     <div class="foot"><span>Ben Vissarut builds programming languages,<br>compilers and the APIs around them.</span><span></span><span>Loading <b id="pct">0%</b></span><span></span></div>
   </div>
 
@@ -110,7 +112,8 @@
       <div class="stage">
         <canvas id="field"></canvas>
         <div class="stack" id="stack" aria-hidden="true"><span>Read</span><span>Parse</span><span>Compile</span></div>
-        <p class="note">Every word here is something I work with. Scroll to turn the space, move the mouse to tilt it.</p>
+        <p class="note" id="note">Every word here is something I work with. Scroll to turn the space, move the mouse to tilt it.</p>
+        <p class="handoff huge" id="handoff" aria-hidden="true">Where it<br>started</p>
       </div>
     </section>
 
@@ -210,13 +213,28 @@
       return [x, y, z];
     }
 
+    // Colour of the next section's top edge, so the hand-off is seamless (follows the invert switch)
+    const stageEl = section.querySelector('.stage'), note = document.getElementById('note'), handoff = document.getElementById('handoff');
+    const toRGB = hex => { const h = hex.trim().replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
+    const DARK = [14, 14, 14];
+    const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+
     function draw() {
-      const e = ease(prog);
-      const rx = lerp(0, 1.05, e) + my * 0.25, ry = lerp(0, -0.75, e) + mx * 0.35, rz = lerp(0, -0.42, e);
-      const D = lerp(3.2, 2.1, e), S = Math.min(W, H) * 0.95;
+      // Phase 1 (0 to 0.7 of the scroll): the space turns. Phase 2 (0.7 to 1): fly through it into the light.
+      const turnRaw = Math.min(1, prog / 0.7), turn = ease(turnRaw), fly = ease(Math.max(0, (prog - 0.7) / 0.3));
+      const rx = lerp(0, 1.05, turn) + my * 0.25, ry = lerp(0, -0.75, turn) + mx * 0.35 + fly * 0.5, rz = lerp(0, -0.42, turn) - fly * 0.25;
+      const D = lerp(3.2, 2.1, turn) - fly * 2.3, S = Math.min(W, H) * 0.95;
       const proj = v => { const r = rotate(v, rx, ry, rz), z = r[2] + D; return [W / 2 + r[0] * S / z, H / 2 - r[1] * S / z, z]; };
+
+      const light = toRGB(getComputedStyle(document.documentElement).getPropertyValue('--top') || '#EFEFEE');
+      const k = smooth(0.35, 0.95, fly);
+      stageEl.style.background = `rgb(${DARK.map((c, i) => Math.round(c + (light[i] - c) * k)).join(',')})`;
+      handoff.style.opacity = smooth(0.6, 1, fly);
+      handoff.style.transform = `scale(${1.12 - 0.12 * smooth(0.6, 1, fly)})`;
+      note.style.opacity = 1 - smooth(0, 0.2, fly);
+
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      ctx.globalAlpha = 0.22 + 0.78 * Math.min(1, prog * 5);           // field stays dim until scrolling starts
+      ctx.globalAlpha = (0.22 + 0.78 * Math.min(1, turnRaw * 5)) * (1 - smooth(0.2, 0.75, fly));   // dim at the start, gone at the end
 
       // Wireframe boxes: the rooms the words sit in
       ctx.lineWidth = 1;
@@ -245,8 +263,9 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       // The opening words fade as the space starts to turn
-      stack.style.opacity = Math.max(0, 1 - prog * 6);
-      stack.style.transform = `translate(-50%, -50%) scale(${1 + prog * 1.5})`;
+      stack.style.opacity = Math.max(0, 1 - turnRaw * 6);
+      stack.style.transform = `translate(-50%, -50%) scale(${1 + turnRaw * 1.5})`;
+      ctx.globalAlpha = 1;
     }
     size(); addEventListener('resize', () => { size(); draw(); });
 
