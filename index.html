@@ -14,12 +14,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css" />
   <style>
-    /* Loader: "Code is read token by token" */
-    .loader { position: fixed; inset: 0; z-index: 50; background: var(--top); display: grid; grid-template-rows: 1fr auto; padding: 0 16px 16px; transition: transform .9s var(--ease); }
-    .loader .line { align-self: center; display: grid; grid-template-columns: 2fr repeat(3, 1fr); font-size: clamp(15px, 1.6vw, 22px); }
-    .loader .line span { opacity: 0; animation: fade .5s var(--ease) forwards; }
-    .loader .line span:nth-child(2) { animation-delay: .25s; } .loader .line span:nth-child(3) { animation-delay: .45s; } .loader .line span:nth-child(4) { animation-delay: .65s; }
-    .loader .foot { display: grid; grid-template-columns: 2fr repeat(3, 1fr); font-size: 11px; line-height: 1.3; }
+    /* Loader: just "Hello", then the page lifts into view */
+    .loader { position: fixed; inset: 0; z-index: 50; background: var(--top); display: grid; place-items: center; padding: 16px; transition: transform .9s var(--ease); }
+    .loader .hello { font-size: clamp(4rem, 18vw, 16rem); opacity: 0; transform: translateY(.15em); animation: hello .9s var(--ease) .1s forwards; }
+    @keyframes hello { to { opacity: 1; transform: none; } }
     .loader.done { transform: translateY(-100%); }
     .loaded .loader, :root:not(.js) .loader { display: none; }
     @keyframes fade { to { opacity: 1; } }
@@ -41,7 +39,6 @@
     /* Long scroll: the space turns, then the camera flies through it and the room fades to the next section's grey */
     .field { position: relative; height: 600vh; background: #0E0E0E; color: #F2F2F0; }
     .field .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #0E0E0E; }
-    .field .handoff { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 16px; color: var(--ink); font-size: clamp(3rem, 10vw, 9.5rem); opacity: 0; pointer-events: none; }
     .field canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
     .field .stack { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: left; font-weight: 500; letter-spacing: -0.05em; line-height: .9; font-size: clamp(2.6rem, 6vw, 5.4rem); pointer-events: none; }
     .field .stack span { display: block; }
@@ -50,7 +47,7 @@
     .field .note { position: absolute; left: 16px; bottom: 44px; font-size: 11px; color: #9A9A97; max-width: 22em; }
 
     /* Path: where the precision came from */
-    .path { padding: 96px 16px 88px; display: block; min-height: auto; }
+    .path { padding: 96px 16px 88px; display: block; min-height: auto; position: relative; z-index: 1; margin-top: -60svh; }
     .path h2, .work h2, .contact h2 { font-size: 12px; font-weight: 500; margin-bottom: 40px; }
     .rows { list-style: none; border-top: 1px solid var(--hair); }
     .rows li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 8px 16px; padding: 18px 0 16px; border-bottom: 1px solid var(--hair); overflow: hidden; }
@@ -86,8 +83,7 @@
 </head>
 <body>
   <div class="loader" id="loader" aria-hidden="true">
-    <div class="line"><span>Hello, I'm Ben Vissarut</span><span>Developer</span><span>Toronto</span><span>2026</span></div>
-    <div class="foot"><span>Ben Vissarut builds programming languages,<br>compilers and the APIs around them.</span><span></span><span>Loading <b id="pct">0%</b></span><span></span></div>
+    <p class="hello huge">Hello</p>
   </div>
 
   <nav class="nav" aria-label="Main">
@@ -112,9 +108,7 @@
       <div class="stage">
         <canvas id="field"></canvas>
         <div class="stack" id="stack" aria-hidden="true"><span>Read</span><span>Parse</span><span>Compile</span></div>
-        <p class="note" id="note">Every word here is something I work with. Scroll to turn the space, move the mouse to tilt it.</p>
-        <p class="handoff huge" id="handoff" aria-hidden="true">Where it<br>started</p>
-      </div>
+        <p class="note" id="note">Every word here is something I work with. Scroll to turn the space, move the mouse to tilt it.</p>      </div>
     </section>
 
     <section class="panel path" id="path" aria-labelledby="path-title">
@@ -155,16 +149,14 @@
   {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    /* ---------- Loader: counts to 100, then lifts away (once per visit) ---------- */
+    /* ---------- Loader: "Hello" for a moment, then lifts away (once per visit) ---------- */
     const loader = document.getElementById('loader');
     if (getComputedStyle(loader).display !== 'none') {
-      const pct = document.getElementById('pct'), t0 = performance.now(), DUR = reduce ? 1 : 1700;
-      (function count(now) {
-        const p = Math.min(1, (now - t0) / DUR);
-        pct.textContent = Math.round(100 * (1 - Math.pow(1 - p, 2))) + '%';
-        if (p < 1) requestAnimationFrame(count);
-        else { loader.classList.add('done'); try { sessionStorage.setItem('bv-loaded', '1'); } catch (e) {} setTimeout(() => loader.remove(), 1000); }
-      })(t0);
+      setTimeout(() => {
+        loader.classList.add('done');
+        try { sessionStorage.setItem('bv-loaded', '1'); } catch (e) {}
+        setTimeout(() => loader.remove(), 1000);
+      }, reduce ? 0 : 1600);
     }
 
     /* ---------- Path rows slide up as they enter ---------- */
@@ -214,27 +206,25 @@
     }
 
     // Colour of the next section's top edge, so the hand-off is seamless (follows the invert switch)
-    const stageEl = section.querySelector('.stage'), note = document.getElementById('note'), handoff = document.getElementById('handoff');
+    const stageEl = section.querySelector('.stage'), note = document.getElementById('note');
     const toRGB = hex => { const h = hex.trim().replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
     const DARK = [14, 14, 14];
     const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
     function draw() {
       // Phase 1 (0 to 0.7 of the scroll): the space turns. Phase 2 (0.7 to 1): fly through it into the light.
-      const turnRaw = Math.min(1, prog / 0.7), turn = ease(turnRaw), fly = ease(Math.max(0, (prog - 0.7) / 0.3));
+      const turnRaw = Math.min(1, prog / 0.7), turn = ease(turnRaw), fly = ease(Math.min(1, Math.max(0, (prog - 0.7) / 0.18)));
       const rx = lerp(0, 1.05, turn) + my * 0.25, ry = lerp(0, -0.75, turn) + mx * 0.35 + fly * 0.5, rz = lerp(0, -0.42, turn) - fly * 0.25;
       const D = lerp(3.2, 2.1, turn) - fly * 2.3, S = Math.min(W, H) * 0.95;
       const proj = v => { const r = rotate(v, rx, ry, rz), z = r[2] + D; return [W / 2 + r[0] * S / z, H / 2 - r[1] * S / z, z]; };
 
       const light = toRGB(getComputedStyle(document.documentElement).getPropertyValue('--top') || '#EFEFEE');
-      const k = smooth(0.35, 0.95, fly);
+      const k = smooth(0.5, 1, fly);
       stageEl.style.background = `rgb(${DARK.map((c, i) => Math.round(c + (light[i] - c) * k)).join(',')})`;
-      handoff.style.opacity = smooth(0.6, 1, fly);
-      handoff.style.transform = `scale(${1.12 - 0.12 * smooth(0.6, 1, fly)})`;
       note.style.opacity = 1 - smooth(0, 0.2, fly);
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-      ctx.globalAlpha = (0.22 + 0.78 * Math.min(1, turnRaw * 5)) * (1 - smooth(0.2, 0.75, fly));   // dim at the start, gone at the end
+      ctx.globalAlpha = (0.22 + 0.78 * Math.min(1, turnRaw * 5)) * (1 - smooth(0.45, 1, fly));   // dim at the start, gone at the end
 
       // Wireframe boxes: the rooms the words sit in
       ctx.lineWidth = 1;
