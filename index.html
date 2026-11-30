@@ -41,7 +41,6 @@
     /* Long scroll: the space turns, then the camera flies through it and the room fades to the next section's grey */
     .field { position: relative; height: 600vh; background: #0E0E0E; color: #F2F2F0; }
     .field .stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #0E0E0E; }
-    .field .handoff { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 16px; color: var(--ink); font-size: clamp(3rem, 10vw, 9.5rem); opacity: 0; pointer-events: none; }
     .field canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
     .field .stack { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: left; font-weight: 500; letter-spacing: -0.05em; line-height: .9; font-size: clamp(2.6rem, 6vw, 5.4rem); pointer-events: none; }
     .field .stack span { display: block; }
@@ -112,9 +111,7 @@
       <div class="stage">
         <canvas id="field"></canvas>
         <div class="stack" id="stack" aria-hidden="true"><span>Read</span><span>Parse</span><span>Compile</span></div>
-        <p class="note" id="note">Every word here is something I work with. Scroll to turn the space, move the mouse to tilt it.</p>
-        <p class="handoff huge" id="handoff" aria-hidden="true">Where it<br>started</p>
-      </div>
+        <p class="note" id="note">Every word here is something I work with. Scroll to turn the space, move the mouse to tilt it.</p>      </div>
     </section>
 
     <section class="panel path" id="path" aria-labelledby="path-title">
@@ -214,7 +211,7 @@
     }
 
     // Colour of the next section's top edge, so the hand-off is seamless (follows the invert switch)
-    const stageEl = section.querySelector('.stage'), note = document.getElementById('note'), handoff = document.getElementById('handoff');
+    const stageEl = section.querySelector('.stage'), note = document.getElementById('note');
     const toRGB = hex => { const h = hex.trim().replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16)); };
     const DARK = [14, 14, 14];
     const smooth = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -229,8 +226,6 @@
       const light = toRGB(getComputedStyle(document.documentElement).getPropertyValue('--top') || '#EFEFEE');
       const k = smooth(0.35, 0.95, fly);
       stageEl.style.background = `rgb(${DARK.map((c, i) => Math.round(c + (light[i] - c) * k)).join(',')})`;
-      handoff.style.opacity = smooth(0.6, 1, fly);
-      handoff.style.transform = `scale(${1.12 - 0.12 * smooth(0.6, 1, fly)})`;
       note.style.opacity = 1 - smooth(0, 0.2, fly);
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
