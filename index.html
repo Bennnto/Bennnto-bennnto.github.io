@@ -3,116 +3,203 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('bv-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script>document.documentElement.classList.add('js')</script>
   <title>Ben Vissarut</title>
   <meta name="description" content="Ben Vissarut Promkaew builds programming languages, compilers and the APIs around them. Toronto." />
   <meta property="og:title" content="Ben Vissarut" />
   <meta property="og:description" content="I build programming languages, compilers and the APIs around them." />
   <meta property="og:url" content="https://bennnnto.me" />
+  <meta name="theme-color" content="#000000" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css" />
   <style>
-    .hero { padding-top: clamp(40px, 9vh, 110px); }
-    .lede { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px var(--pad); margin: clamp(20px, 3vw, 36px) var(--pad) 0; padding-top: 18px; border-top: 1px solid var(--ink); }
-    .lede h2 { font-size: clamp(24px, 2.7vw, 40px); font-weight: 500; font-stretch: 85%; letter-spacing: -0.015em; line-height: 1.1; max-width: 15em; }
-    .lede p { color: var(--grey); max-width: 30em; font-size: 17px; }
-    .lede .open { display: inline-block; margin-top: 18px; padding: 3px 8px; background: var(--yellow); color: #000; font-size: 15px; font-weight: 500; }
-    @media (max-width: 720px) { .lede { grid-template-columns: 1fr; } }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-    /* Path: a real sequence, so it reads left to right along one line */
-    .path { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 20px; }
-    .path li { position: relative; padding: 28px 0 0; }
-    .path li::before { content: ''; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
-    .path li:last-child::before { background: var(--yellow); box-shadow: 0 0 0 1px var(--ink); }
-    .path .y { display: block; font-size: clamp(28px, 3vw, 44px); font-weight: 700; font-stretch: 66%; line-height: 1; margin-bottom: 14px; font-variant-numeric: tabular-nums; }
-    .path .r { display: block; font-weight: 500; }
-    .path .o { display: block; color: var(--grey); font-size: 14px; margin-top: 2px; }
-    @media (max-width: 860px) {
-      .path { grid-template-columns: 1fr; border-left: 1px solid var(--ink); margin-left: 4px; }
-      .path li { padding: 0 0 32px 24px; }
-      .path li::before { top: 6px; left: -5px; }
-      .sec-head + .path { margin-top: 28px; }
-    }
+    /* Hero: black, a phrase cascading down in small type, the name set large at the foot */
+    .hero { position: relative; height: 100svh; min-height: 560px; background: #000; color: #FFF; overflow: hidden; }
+    .ribbon { position: absolute; inset: 0; letter-spacing: 0; white-space: pre; pointer-events: none; }
+    .ribbon div { position: absolute; visibility: hidden; }
+    .ribbon div.on { visibility: visible; }
+    .side { position: absolute; left: var(--pad); top: 50%; }
+    .hero h1 { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(18px, 2.6vw, 34px); font-family: var(--serif); font-weight: 400; font-size: clamp(50px, 7.4vw, 124px); line-height: .96; letter-spacing: -0.01em; }
+    .hero h1 > span { display: block; overflow: hidden; }
+    .hero h1 > span > span { display: inline-block; }
+    .js .hero h1 > span > span { transform: translateY(105%); }
+    .js .hero.in h1 > span > span { transform: none; transition: transform 1.4s var(--ease); }
+    .js .hero.in h1 > span + span > span { transition-delay: .12s; }
+    @media (max-width: 760px) { .side { display: none; } }
 
-    .mail { display: block; margin-top: 28px; font-size: clamp(30px, 8.6vw, 156px); font-weight: 700; font-stretch: 62%; letter-spacing: -0.015em; line-height: .95; overflow-wrap: anywhere; }
-    .mail span { background: linear-gradient(var(--yellow), var(--yellow)) 0 88% / 0 38% no-repeat; transition: background-size .6s var(--ease); }
-    .mail:hover span, .mail:focus-visible span { background-size: 100% 38%; }
-    .contact-row { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 20px; font-size: 15px; }
-    .contact-row button, .contact-row a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-    .contact-row button:hover, .contact-row a:hover { background: var(--yellow); color: #000; text-decoration: none; }
+    /* Statement */
+    .statement { padding: clamp(110px, 13vw, 190px) var(--pad) 0; }
+    .big { font-family: var(--serif); font-size: clamp(34px, 5.3vw, 86px); line-height: 1.02; letter-spacing: -0.012em; }
+    .stamp { display: inline-block; vertical-align: .62em; margin-right: .4em; padding: .42em .6em .45em; border: 1.5px solid; border-radius: 3px; font-family: var(--sans); font-size: max(11px, .16em); line-height: 1; letter-spacing: 0; }
+    .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pad); margin-top: clamp(40px, 5vw, 72px); }
+    .cols p { max-width: 30em; }
+    .links { margin-top: 36px; max-width: 26em; }
+    .links li { border-top: 1px solid var(--ink); }
+    .links li:last-child { border-bottom: 1px solid var(--ink); }
+    .links a { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; }
+    .links svg { transition: transform .5s var(--ease); }
+    .links a:hover svg { transform: translateX(6px); }
+    @media (max-width: 760px) { .cols { grid-template-columns: 1fr; } .cols > :first-child { display: none; } }
+
+    .work { padding-top: clamp(120px, 14vw, 200px); }
+    .label h2 { font-size: inherit; font-weight: 400; }
+
+    /* Path: a dated list in the right half */
+    .path { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pad); padding: clamp(120px, 14vw, 200px) var(--pad) 0; }
+    .path h2 { font-size: inherit; font-weight: 400; }
+    .path li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--ink); }
+    .path li:last-child { border-bottom: 1px solid var(--ink); }
+    .path .where { color: var(--grey); text-align: right; }
+    @media (max-width: 760px) { .path { grid-template-columns: 1fr; } .path li { flex-direction: column; gap: 0; } .path .where { text-align: left; } }
+
+    /* Contact */
+    .contact { padding: clamp(140px, 16vw, 240px) var(--pad) clamp(90px, 10vw, 150px); text-align: center; }
+    .talk { display: block; font-family: var(--serif); font-size: clamp(84px, 18.5vw, 320px); line-height: 1.02; letter-spacing: -0.02em; overflow: hidden; }
+    .talk > span { display: inline-block; }
+    .talk:hover > span { font-style: italic; }
+    .mailrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin-top: 18px; }
   </style>
 </head>
 <body>
   <header class="bar">
-    <a class="who" href="index.html">Ben Vissarut</a>
+    <a href="index.html">Ben Vissarut</a>
     <span class="clock" data-clock>Toronto</span>
-    <nav aria-label="Main">
-      <a href="projects.html">Work</a>
-      <a class="wide" href="index.html#path">Path</a>
-      <a class="wide" href="index.html#contact">Contact</a>
-      <a href="resume.pdf" download>Resume</a>
-      <button id="theme" type="button">Dark</button>
-    </nav>
+    <nav aria-label="Main"><a class="u" href="projects.html">Work</a>, <a class="u" href="#path">Path</a>, <a class="u" href="resume.pdf" download>Resume</a></nav>
+    <a class="cta u" href="#contact">Let's talk</a>
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="name">
-      <h1 class="fit" id="name">Ben Vissarut</h1>
-      <div class="lede">
-        <h2>I build programming languages, compilers and the APIs around them.</h2>
+    <section class="hero" id="hero" aria-labelledby="name">
+      <div class="ribbon" id="ribbon" aria-hidden="true"></div>
+      <p class="sr">Aircraft and code are both systems that can't be wrong.</p>
+      <p class="side">Bangkok to Toronto</p>
+      <h1 id="name"><span><span>Ben Vissarut</span></span><span><span>Compiler and API developer</span></span></h1>
+    </section>
+
+    <section class="statement" aria-label="About">
+      <p class="big"><span class="stamp">Open to work</span>I build programming languages, compilers and the APIs around them. Before code I inspected aircraft cabins overnight and checked bank accounts for fraud, so I like systems that can't be wrong.</p>
+      <div class="cols">
+        <div></div>
         <div>
-          <p>Before code I inspected aircraft cabins overnight and checked bank accounts for fraud, so I like systems that can't be wrong. I studied computer programming at George Brown College and live in Toronto.</p>
-          <span class="open">Looking for a junior developer role</span>
+          <p>I studied computer programming at George Brown College and live in Toronto. I'm looking for a junior developer role.</p>
+          <ul class="links">
+            <li><a href="projects.html">All projects<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M7.5 2.5 12 7l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+            <li><a href="resume.pdf" download>Resume (PDF)<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M7.5 2.5 12 7l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+            <li><a href="https://github.com/bennnto" target="_blank" rel="noopener">GitHub<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M7.5 2.5 12 7l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></a></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="sec" id="work" aria-labelledby="work-title">
-      <div class="sec-head"><h2 id="work-title">Selected work<sup>6</sup></h2><a href="projects.html">All 19 projects</a></div>
-      <ul class="idx">
-        <li data-group="lang"><a class="row" href="https://github.com/Bennnto/CPile" target="_blank" rel="noopener"><span class="n">CPile</span><span class="d">Transpiles type-annotated Python into readable C, then compiles it.</span><span class="s">Python, C</span></a></li>
-        <li data-group="lang"><a class="row" href="https://github.com/Bennnto/Stkt" target="_blank" rel="noopener"><span class="n">Stkt</span><span class="d">A statically typed, self-hosted language built for clarity and safety.</span><span class="s">Python</span></a></li>
-        <li data-group="lang"><a class="row" href="https://github.com/Bennnto/GAFF" target="_blank" rel="noopener"><span class="n">GAFF</span><span class="d">A compiled language with its own lexer, parser and code generator.</span><span class="s">C</span></a></li>
-        <li data-group="web"><a class="row" href="https://codeberg.org/bennnto/Vault-API" target="_blank" rel="noopener"><span class="n">Vault API</span><span class="d">JWT-secured storage and data management REST API.</span><span class="s">Python, FastAPI</span></a></li>
-        <li data-group="web"><a class="row" href="https://github.com/Bennnto/snippet_api" target="_blank" rel="noopener"><span class="n">Snippet API</span><span class="d">REST API for saving and managing code snippets.</span><span class="s">Python, FastAPI, PostgreSQL</span></a></li>
-        <li data-group="app"><a class="row" href="game.html"><span class="n">Glyphs</span><span class="d">A word-building puzzle on a 7×7 board. Play it in your browser.</span><span class="s">JavaScript</span></a></li>
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="label"><h2 id="work-title">Selected work</h2><span class="grey">6 of 19</span></div>
+      <ul class="index">
+      <li data-group="lang"><a class="prow" href="https://github.com/Bennnto/CPile" target="_blank" rel="noopener"><span class="pn rise"><span>CPile</span></span><span class="pd">Transpiles type-annotated Python into readable C, then compiles it.</span><span class="ps">Python, C</span></a></li>
+      <li data-group="lang"><a class="prow" href="https://github.com/Bennnto/Stkt" target="_blank" rel="noopener"><span class="pn rise"><span>Stkt</span></span><span class="pd">A statically typed, self-hosted language built for clarity and safety.</span><span class="ps">Python</span></a></li>
+      <li data-group="lang"><a class="prow" href="https://github.com/Bennnto/GAFF" target="_blank" rel="noopener"><span class="pn rise"><span>GAFF</span></span><span class="pd">A compiled language with its own lexer, parser and code generator.</span><span class="ps">C</span></a></li>
+      <li data-group="web"><a class="prow" href="https://codeberg.org/bennnto/Vault-API" target="_blank" rel="noopener"><span class="pn rise"><span>Vault API</span></span><span class="pd">JWT-secured storage and data management REST API.</span><span class="ps">Python, FastAPI</span></a></li>
+      <li data-group="web"><a class="prow" href="https://github.com/Bennnto/snippet_api" target="_blank" rel="noopener"><span class="pn rise"><span>Snippet API</span></span><span class="pd">REST API for saving and managing code snippets.</span><span class="ps">Python, FastAPI, PostgreSQL</span></a></li>
+      <li data-group="app"><a class="prow" href="game.html"><span class="pn rise"><span>Glyphs</span></span><span class="pd">A word-building puzzle on a 7×7 board. Play it in your browser.</span><span class="ps">JavaScript</span></a></li>
+      <li><a class="prow" href="projects.html"><span class="pn rise"><span>All projects<sup>19</sup></span></span></a></li>
       </ul>
     </section>
 
-    <section class="sec" id="path" aria-labelledby="path-title">
-      <div class="sec-head"><h2 id="path-title">Path</h2><span class="grey">Bangkok to Toronto</span></div>
-      <ol class="path">
-        <li><span class="y">2018</span><span class="r">Diploma in aircraft technology</span><span class="o">Civil Aviation Training Center, Bangkok</span></li>
-        <li><span class="y">2018–20</span><span class="r">Cabin mechanic, overnight cabin and flight deck checks</span><span class="o">Bangkok Airways</span></li>
-        <li><span class="y">2021–22</span><span class="r">KYC associate, 70 to 100 accounts a day checked for money laundering</span><span class="o">Bitkub</span></li>
-        <li><span class="y">2022–23</span><span class="r">New account specialist, credit reports and risk checks</span><span class="o">American Express, Bangkok</span></li>
-        <li><span class="y">2026</span><span class="r">Diploma in computer programming</span><span class="o">George Brown College, Toronto</span></li>
+    <section class="path" id="path" aria-labelledby="path-title">
+      <h2 id="path-title">Path</h2>
+      <ol>
+        <li><span>(2018) Diploma in aircraft technology</span><span class="where">Bangkok</span></li>
+        <li><span>(2018–20) Cabin mechanic</span><span class="where">Bangkok Airways</span></li>
+        <li><span>(2021–22) KYC associate</span><span class="where">Bitkub</span></li>
+        <li><span>(2022–23) New account specialist</span><span class="where">American Express</span></li>
+        <li><span>(2026) Diploma in computer programming</span><span class="where">George Brown College</span></li>
       </ol>
     </section>
 
-    <section class="sec" id="contact" aria-labelledby="contact-title">
-      <div class="sec-head"><h2 id="contact-title">Contact</h2><span class="grey">Replies within a day</span></div>
-      <a class="mail" href="mailto:ben.promkaew@icloud.com"><span>ben.promkaew@icloud.com</span></a>
-      <div class="contact-row">
-        <button id="copy" type="button" data-email="ben.promkaew@icloud.com">Copy address</button>
-        <a href="https://github.com/bennnto" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/vissarutp/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="resume.pdf" download>Resume (PDF)</a>
-      </div>
+    <section class="contact" id="contact" aria-label="Contact">
+      <a class="talk rise" href="mailto:ben.promkaew@icloud.com"><span>Let's talk</span></a>
+      <div class="mailrow"><a class="u" href="mailto:ben.promkaew@icloud.com">ben.promkaew@icloud.com</a><button class="u" id="copy" type="button" data-email="ben.promkaew@icloud.com">Copy address</button></div>
     </section>
   </main>
 
   <footer class="foot">
-    <span class="grey" data-clock>Toronto</span>
-    <nav aria-label="Elsewhere">
-      <a href="https://github.com/bennnto" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/vissarutp/" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="mailto:ben.promkaew@icloud.com">Email</a>
-      <a href="resume.pdf" download>Resume</a>
-    </nav>
+    <span>© 2026 Ben Vissarut</span>
+    <span data-clock>Toronto</span>
+    <span><a class="u" href="https://github.com/bennnto" target="_blank" rel="noopener">GitHub</a>, <a class="u" href="https://www.linkedin.com/in/vissarutp/" target="_blank" rel="noopener">LinkedIn</a>, <a class="u" href="mailto:ben.promkaew@icloud.com">Email</a></span>
+    <a class="u last" href="#top">Back to top</a>
   </footer>
+  <script src="lenis.min.js"></script>
   <script src="site.js"></script>
+  <script>
+  /* The hero phrase: a window slides along the sentence one line at a time, so the words step
+     diagonally down the screen. Shown, held, wiped from the top, then played again. */
+  {
+    const hero = document.getElementById('hero'), box = document.getElementById('ribbon');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const PHRASES = ["Aircraft & Code are both Systems that can't be Wrong", "Lex & Parse are only Steps to Compile"];
+    const cv = document.createElement('canvas').getContext('2d');
+
+    function windows(s) {
+      const words = [...s.matchAll(/\S+/g)].map(m => ({ s: m.index, e: m.index + m[0].length }));
+      const heads = words.flatMap(w => [w.s + Math.ceil((w.e - w.s) / 2), w.e]);
+      const out = [], LAG = 5;
+      for (let k = 0; k < 200; k++) {
+        const h = heads[Math.min(k, heads.length - 1)], j = k - LAG;
+        const wi = Math.floor(j / 2) + 1, t = j < 0 ? 0 : wi < words.length ? words[wi].s : s.length;
+        if (t < h) out.push([t, h]); else if (k >= heads.length) break;
+      }
+      return out;
+    }
+
+    let ribbons = [];
+    function build() {
+      box.textContent = '';
+      const W = hero.clientWidth, H = hero.clientHeight, narrow = W < 760;
+      const list = narrow ? PHRASES.slice(0, 1) : PHRASES;
+      const sets = list.map(windows);
+      cv.font = '400 100px Geist, sans-serif';
+      const w100 = list.map(p => cv.measureText(p).width);
+      const pad = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pad')) || 16;
+      let fs = narrow ? (W - pad * 2) / w100[0] * 100 : Math.min(21, W * 0.40 / w100[0] * 100);
+      fs = Math.min(fs, (H * (narrow ? 0.5 : 0.56)) / (sets[0].length * 1.1));
+      const lh = fs * 1.1;
+      cv.font = `400 ${fs}px Geist, sans-serif`;
+      const spots = narrow ? [[pad, Math.max(84, H * 0.12)]] : [[W * 0.25, H * 0.14], [W * 0.62, H * 0.11]];
+      box.style.fontSize = fs + 'px'; box.style.lineHeight = lh + 'px';
+      ribbons = list.map((p, r) => sets[r].map(([t, h], i) => {
+        const d = document.createElement('div');
+        d.textContent = p.slice(t, h);
+        d.style.left = (spots[r][0] + cv.measureText(p.slice(0, t)).width) + 'px';
+        d.style.top = (spots[r][1] + i * lh) + 'px';
+        box.append(d); return d;
+      }));
+    }
+
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    let visible = true, gen = 0;
+    new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(hero);
+    async function play(g) {
+      while (g === gen) {
+        if (!visible || document.hidden) { await wait(400); continue; }
+        const all = ribbons.flatMap((lines, r) => lines.map((d, i) => ({ d, at: i * 48 + r * 520 })));
+        const end = Math.max(...all.map(a => a.at));
+        all.forEach(a => setTimeout(() => g === gen && a.d.classList.add('on'), a.at));
+        await wait(end + 2600); if (g !== gen) return;
+        all.forEach(a => setTimeout(() => g === gen && a.d.classList.remove('on'), a.at * 0.7));
+        await wait(end * 0.7 + 900);
+      }
+    }
+    function start() {
+      build(); gen++;
+      if (reduce) ribbons.flat().forEach(d => d.classList.add('on')); else play(gen);
+    }
+    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(start, 200); });
+    (document.fonts ? document.fonts.load('400 20px Geist') : Promise.resolve()).then(start, start);
+    requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('in')));
+  }
+  </script>
 </body>
 </html>
