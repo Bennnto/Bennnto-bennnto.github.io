@@ -55,12 +55,22 @@
     .path .where { color: var(--grey); text-align: right; }
     @media (max-width: 760px) { .path { grid-template-columns: 1fr; } .path li { flex-direction: column; gap: 0; } .path .where { text-align: left; } }
 
-    /* Contact */
-    .contact { padding: clamp(140px, 16vw, 240px) var(--pad) clamp(90px, 10vw, 150px); text-align: center; }
-    .talk { display: block; font-family: var(--serif); font-size: clamp(84px, 18.5vw, 320px); line-height: 1.02; letter-spacing: -0.02em; overflow: hidden; }
+    /* Contact: the invitation on the left, every way to reach me on the right */
+    .contact { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px var(--pad); padding: clamp(120px, 14vw, 200px) var(--pad) clamp(90px, 10vw, 150px); }
+    .contact h2 { grid-column: 1 / -1; font-size: inherit; font-weight: 400; padding-bottom: 10px; border-bottom: 1px solid var(--ink); }
+    .talk { display: block; width: max-content; font-family: var(--serif); font-size: clamp(64px, 8.4vw, 136px); line-height: 1.02; letter-spacing: -0.015em; overflow: hidden; }
     .talk > span { display: inline-block; }
     .talk:hover > span { font-style: italic; }
-    .mailrow { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin-top: 18px; }
+    .invite { margin-top: 20px; max-width: 24em; color: var(--grey); }
+    .reach li { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 11px 0; border-top: 1px solid var(--ink); }
+    .reach li:last-child { border-bottom: 1px solid var(--ink); }
+    .reach .k { color: var(--grey); }
+    .reach .v { overflow-wrap: anywhere; }
+    .reach .x { color: var(--grey); font-size: .8em; }
+    .reach button.x:hover { color: var(--ink); }
+    @media (min-width: 901px) { .contact { row-gap: 0; } .contact > div { padding-top: 28px; } .reach li:first-child { border-top: 0; } }
+    @media (max-width: 900px) { .contact { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) { .reach li { grid-template-columns: 1fr auto; gap: 0 12px; } .reach .k { grid-column: 1 / -1; font-size: .85em; } }
   </style>
 </head>
 <body>
@@ -118,9 +128,21 @@
       </ol>
     </section>
 
-    <section class="contact" id="contact" aria-label="Contact">
-      <a class="talk rise" href="mailto:ben.promkaew@icloud.com"><span>Let's talk</span></a>
-      <div class="mailrow"><a class="u" href="mailto:ben.promkaew@icloud.com">ben.promkaew@icloud.com</a><button class="u" id="copy" type="button" data-email="ben.promkaew@icloud.com">Copy address</button></div>
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <div>
+        <a class="talk rise" href="mailto:ben.promkaew@icloud.com"><span>Let's talk</span></a>
+        <p class="invite">I'm looking for a junior developer role in Toronto. Write about a role, a project, or anything in the work above.</p>
+      </div>
+      <ul class="reach">
+        <li><span class="k">Email</span><a class="v u" href="mailto:ben.promkaew@icloud.com">ben.promkaew@icloud.com</a><button class="x" id="copy" type="button" data-email="ben.promkaew@icloud.com">Copy address</button></li>
+        <li><span class="k">LinkedIn</span><a class="v u" href="https://www.linkedin.com/in/vissarutp/" target="_blank" rel="noopener">in/vissarutp</a><span class="x">Work history</span></li>
+        <li><span class="k">GitHub</span><a class="v u" href="https://github.com/bennnto" target="_blank" rel="noopener">github.com/bennnto</a><span class="x">Code</span></li>
+        <li><span class="k">Resume</span><a class="v u" href="resume.pdf" download>Download the PDF</a><span class="x"></span></li>
+        <li><span class="k">Based in</span><span class="v">Toronto, Canada</span><span class="x" data-clock>Toronto</span></li>
+        <li><span class="k">Open to</span><span class="v">Junior developer roles</span><span class="x"></span></li>
+        <li><span class="k">Works in</span><span class="v">Python, C, C#, JavaScript, Bash, FastAPI, Django, PostgreSQL</span><span class="x"></span></li>
+      </ul>
     </section>
   </main>
 
