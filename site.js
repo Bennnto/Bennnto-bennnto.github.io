@@ -1,17 +1,19 @@
-/* Shared behaviour: the invert switch (remembered across pages) and email copy. */
+/* Shared behaviour: the light/dark toggle (remembered across pages) and email copy. */
 (function () {
   const root = document.documentElement;
-  const KEY = 'bv-inverted';
-  try { if (localStorage.getItem(KEY) === '1') root.classList.add('inverted'); } catch (e) {}
-  const btn = document.getElementById('invert');
+  const KEY = 'bv-theme';
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+
+  const btn = document.getElementById('theme');
   if (btn) {
-    const label = () => { btn.setAttribute('aria-pressed', root.classList.contains('inverted')); };
+    const label = () => { btn.textContent = isDark() ? 'Light' : 'Dark'; btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode'); };
     label();
     btn.addEventListener('click', () => {
-      root.classList.toggle('inverted');
-      try { localStorage.setItem(KEY, root.classList.contains('inverted') ? '1' : '0'); } catch (e) {}
+      root.dataset.theme = isDark() ? 'light' : 'dark';
+      try { localStorage.setItem(KEY, root.dataset.theme); } catch (e) {}
       label();
     });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label);
   }
 
   const copy = document.getElementById('copy');
