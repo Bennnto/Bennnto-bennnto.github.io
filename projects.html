@@ -3,75 +3,99 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>try{var t=localStorage.getItem('bv-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('bv-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <title>Projects, Ben Vissarut</title>
   <meta name="description" content="Projects by Ben Vissarut Promkaew: programming languages, compilers, APIs, tools and a browser game." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="site.css" />
   <style>
-    .intro { padding: 120px 0 72px; max-width: 800px; }
-    .intro h1 { font-size: clamp(2.1rem, 5vw, 3.5rem); font-weight: 500; font-stretch: 94%; line-height: 1.08; letter-spacing: -0.028em; }
-    .intro p { margin-top: 20px; max-width: 36em; color: var(--muted); font-size: 18px; }
-    @media (max-width: 760px) { .intro { padding: 72px 0 48px; } .intro p { font-size: 17px; } }
+    .hero { padding-top: clamp(40px, 9vh, 110px); }
+    .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px var(--pad); margin: clamp(20px, 3vw, 36px) var(--pad) 0; padding-top: 18px; border-top: 1px solid var(--ink); }
+    .intro p { font-size: clamp(20px, 2vw, 28px); font-stretch: 88%; line-height: 1.2; max-width: 22em; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; align-self: start; }
+    .filters button { padding: 6px 12px; border: 1px solid var(--ink); border-radius: 999px; font-size: 14px; transition: background .25s, color .25s; }
+    .filters button sup { font-size: 10px; margin-left: 3px; color: inherit; opacity: .6; }
+    .filters button:hover { background: var(--yellow); color: #000; border-color: #000; }
+    .filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+    .idx li[hidden] { display: none; }
+    @media (max-width: 720px) { .intro { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="top">
-      <a class="name" href="index.html">Ben Vissarut</a>
-      <nav aria-label="Main">
-        <a href="projects.html" aria-current="page">Projects</a>
-        <a href="resume.pdf" download>Resume</a>
-        <button id="theme" type="button">Dark</button>
-      </nav>
-    </header>
+  <header class="bar">
+    <a class="who" href="index.html">Ben Vissarut</a>
+    <span class="clock" data-clock>Toronto</span>
+    <nav aria-label="Main">
+      <a href="projects.html" aria-current="page">Work</a>
+      <a class="wide" href="index.html#path">Path</a>
+      <a class="wide" href="index.html#contact">Contact</a>
+      <a href="resume.pdf" download>Resume</a>
+      <button id="theme" type="button">Dark</button>
+    </nav>
+  </header>
 
-    <main>
-      <section class="intro">
-        <h1>Projects</h1>
-        <p>Nineteen things I've built, from compilers to small command-line tools. Most link to their source on GitHub.</p>
-      </section>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <h1 class="fit" id="title">Projects</h1>
+      <div class="intro">
+        <p>19 things I've built, from compilers to small command-line tools. Most link to their source.</p>
+        <div class="filters" role="group" aria-label="Show projects">
+          <button type="button" data-filter="all" aria-pressed="true">All<sup>19</sup></button>
+          <button type="button" data-filter="lang" aria-pressed="false">Languages and compilers<sup>3</sup></button>
+          <button type="button" data-filter="web" aria-pressed="false">APIs and web<sup>6</sup></button>
+          <button type="button" data-filter="app" aria-pressed="false">Apps and tools<sup>10</sup></button>
+        </div>
+      </div>
+    </section>
 
-      <section class="section" aria-labelledby="g0">
-        <h2 id="g0">Languages and compilers</h2>
-        <ul class="list">
-            <li><a class="row" href="https://github.com/Bennnto/CPile" target="_blank" rel="noopener"><span class="k">CPile</span><span class="v">Transpiles type-annotated Python into readable C, then compiles it.<span>Python, C</span></span></a></li>
-            <li><a class="row" href="https://github.com/Bennnto/Stkt" target="_blank" rel="noopener"><span class="k">Stkt</span><span class="v">A statically typed, self-hosted language built for clarity and safety.<span>Python</span></span></a></li>
-            <li><a class="row" href="https://github.com/Bennnto/GAFF" target="_blank" rel="noopener"><span class="k">GAFF</span><span class="v">A compiled language with its own lexer, parser and code generator.<span>C</span></span></a></li>
-        </ul>
-      </section>
-      <section class="section" aria-labelledby="g1">
-        <h2 id="g1">APIs and web apps</h2>
-        <ul class="list">
-            <li><a class="row" href="https://codeberg.org/bennnto/Vault-API" target="_blank" rel="noopener"><span class="k">Vault API</span><span class="v">JWT-secured storage and data management REST API.<span>Python, FastAPI</span></span></a></li>
-            <li><a class="row" href="https://github.com/Bennnto/snippet_api" target="_blank" rel="noopener"><span class="k">Snippet API</span><span class="v">REST API for saving and managing code snippets.<span>Python, FastAPI, PostgreSQL</span></span></a></li>
-            <li><a class="row" href="https://github.com/Bennnto/shortener" target="_blank" rel="noopener"><span class="k">Shortener</span><span class="v">Turns long links into short ones, backed by SQL.<span>Python, FastAPI</span></span></a></li>
-            <li><a class="row" href="https://github.com/Bennnto/Django_User_Identity" target="_blank" rel="noopener"><span class="k">User Identity</span><span class="v">Sign-up, login, logout and password reset.<span>Python, Django</span></span></a></li>
-            <li><a class="row" href="https://github.com/Bennnto/tracking_calendar/tree/main" target="_blank" rel="noopener"><span class="k">Calendar</span><span class="v">A calendar and expense tracking dashboard.<span>Python, Django</span></span></a></li>
-            <li><a class="row" href="https://github.com/bennnto" target="_blank" rel="noopener"><span class="k">Bookmarks</span><span class="v">A self-hosted dashboard for browser bookmarks.<span>HTML, CSS, JavaScript</span></span></a></li>
-        </ul>
-      </section>
-      <section class="section" aria-labelledby="g2">
-        <h2 id="g2">Apps and tools</h2>
-        <ul class="list">
-            <li><a class="row" href="game.html"><span class="k">Glyphs</span><span class="v">A word-building puzzle on a 7×7 board. Play it in your browser.<span>JavaScript</span></span></a></li>
-            <li><a class="row" href="https://github.com/Bennnto/undercovered" target="_blank" rel="noopener"><span class="k">Undercovered</span><span class="v">Finds faces in video and blurs them in real time.<span>Python, OpenCV</span></span></a></li>
-            <li><a class="row" href="https://github.com/Bennnto/Weather" target="_blank" rel="noopener"><span class="k">Weather</span><span class="v">A desktop weather forecast app.<span>Python, PyQt5</span></span></a></li>
-            <li><a class="row" href="https://github.com/Bennnto/Weather_forecast" target="_blank" rel="noopener"><span class="k">Forecast</span><span class="v">Live forecasts from an external weather API.<span>Python</span></span></a></li>
-            <li><a class="row" href="https://github.com/Bennnto/Pomodoro_Timer" target="_blank" rel="noopener"><span class="k">Pomodoro</span><span class="v">A focus timer with command-line and window modes.<span>Python, tkinter</span></span></a></li>
-            <li><a class="row" href="https://github.com/Bennnto/Expense_tracker" target="_blank" rel="noopener"><span class="k">Expenses</span><span class="v">A command-line ledger that saves to JSON.<span>Python</span></span></a></li>
-            <li><a class="row" href="https://github.com/Bennnto/Cli-Todo-list" target="_blank" rel="noopener"><span class="k">Todo</span><span class="v">A to-do list that lives in the terminal.<span>Python</span></span></a></li>
-            <li><a class="row" href="https://github.com/Bennnto/Python" target="_blank" rel="noopener"><span class="k">Converter</span><span class="v">Temperature converter with a small window, from Harvard's CS50P.<span>Python, PyQt6</span></span></a></li>
-            <li><a class="row" href="https://github.com/bennnto" target="_blank" rel="noopener"><span class="k">Inventory</span><span class="v">Tracks stock in and out from the console.<span>C#, .NET</span></span></a></li>
-            <li><a class="row" href="https://github.com/bennnto" target="_blank" rel="noopener"><span class="k">Sysmon</span><span class="v">Prints a Mac's hardware stats from a shell script.<span>Bash</span></span></a></li>
-        </ul>
-      </section>
-    </main>
+    <section class="sec" aria-labelledby="list-title">
+      <div class="sec-head"><h2 id="list-title">Index<sup id="shown">19</sup></h2><span class="grey">Name, what it is, built with</span></div>
+      <ul class="idx" id="list">
+        <li data-group="lang"><a class="row" href="https://github.com/Bennnto/CPile" target="_blank" rel="noopener"><span class="n">CPile</span><span class="d">Transpiles type-annotated Python into readable C, then compiles it.</span><span class="s">Python, C</span></a></li>
+        <li data-group="lang"><a class="row" href="https://github.com/Bennnto/Stkt" target="_blank" rel="noopener"><span class="n">Stkt</span><span class="d">A statically typed, self-hosted language built for clarity and safety.</span><span class="s">Python</span></a></li>
+        <li data-group="lang"><a class="row" href="https://github.com/Bennnto/GAFF" target="_blank" rel="noopener"><span class="n">GAFF</span><span class="d">A compiled language with its own lexer, parser and code generator.</span><span class="s">C</span></a></li>
+        <li data-group="web"><a class="row" href="https://codeberg.org/bennnto/Vault-API" target="_blank" rel="noopener"><span class="n">Vault API</span><span class="d">JWT-secured storage and data management REST API.</span><span class="s">Python, FastAPI</span></a></li>
+        <li data-group="web"><a class="row" href="https://github.com/Bennnto/snippet_api" target="_blank" rel="noopener"><span class="n">Snippet API</span><span class="d">REST API for saving and managing code snippets.</span><span class="s">Python, FastAPI, PostgreSQL</span></a></li>
+        <li data-group="web"><a class="row" href="https://github.com/Bennnto/shortener" target="_blank" rel="noopener"><span class="n">Shortener</span><span class="d">Turns long links into short ones, backed by SQL.</span><span class="s">Python, FastAPI</span></a></li>
+        <li data-group="web"><a class="row" href="https://github.com/Bennnto/Django_User_Identity" target="_blank" rel="noopener"><span class="n">User Identity</span><span class="d">Sign-up, login, logout and password reset.</span><span class="s">Python, Django</span></a></li>
+        <li data-group="web"><a class="row" href="https://github.com/Bennnto/tracking_calendar/tree/main" target="_blank" rel="noopener"><span class="n">Calendar</span><span class="d">A calendar and expense tracking dashboard.</span><span class="s">Python, Django</span></a></li>
+        <li data-group="web"><a class="row" href="https://github.com/bennnto" target="_blank" rel="noopener"><span class="n">Bookmarks</span><span class="d">A self-hosted dashboard for browser bookmarks.</span><span class="s">HTML, CSS, JavaScript</span></a></li>
+        <li data-group="app"><a class="row" href="game.html"><span class="n">Glyphs</span><span class="d">A word-building puzzle on a 7×7 board. Play it in your browser.</span><span class="s">JavaScript</span></a></li>
+        <li data-group="app"><a class="row" href="https://github.com/Bennnto/undercovered" target="_blank" rel="noopener"><span class="n">Undercovered</span><span class="d">Finds faces in video and blurs them in real time.</span><span class="s">Python, OpenCV</span></a></li>
+        <li data-group="app"><a class="row" href="https://github.com/Bennnto/Weather" target="_blank" rel="noopener"><span class="n">Weather</span><span class="d">A desktop weather forecast app.</span><span class="s">Python, PyQt5</span></a></li>
+        <li data-group="app"><a class="row" href="https://github.com/Bennnto/Weather_forecast" target="_blank" rel="noopener"><span class="n">Forecast</span><span class="d">Live forecasts from an external weather API.</span><span class="s">Python</span></a></li>
+        <li data-group="app"><a class="row" href="https://github.com/Bennnto/Pomodoro_Timer" target="_blank" rel="noopener"><span class="n">Pomodoro</span><span class="d">A focus timer with command-line and window modes.</span><span class="s">Python, tkinter</span></a></li>
+        <li data-group="app"><a class="row" href="https://github.com/Bennnto/Expense_tracker" target="_blank" rel="noopener"><span class="n">Expenses</span><span class="d">A command-line ledger that saves to JSON.</span><span class="s">Python</span></a></li>
+        <li data-group="app"><a class="row" href="https://github.com/Bennnto/Cli-Todo-list" target="_blank" rel="noopener"><span class="n">Todo</span><span class="d">A to-do list that lives in the terminal.</span><span class="s">Python</span></a></li>
+        <li data-group="app"><a class="row" href="https://github.com/Bennnto/Python" target="_blank" rel="noopener"><span class="n">Converter</span><span class="d">Temperature converter with a small window, from Harvard&#x27;s CS50P.</span><span class="s">Python, PyQt6</span></a></li>
+        <li data-group="app"><a class="row" href="https://github.com/bennnto" target="_blank" rel="noopener"><span class="n">Inventory</span><span class="d">Tracks stock in and out from the console.</span><span class="s">C#, .NET</span></a></li>
+        <li data-group="app"><a class="row" href="https://github.com/bennnto" target="_blank" rel="noopener"><span class="n">Sysmon</span><span class="d">Prints a Mac&#x27;s hardware stats from a shell script.</span><span class="s">Bash</span></a></li>
+      </ul>
+    </section>
+  </main>
 
-    <footer class="foot"><a class="link" href="index.html">Back to home</a></footer>
-  </div>
+  <footer class="foot">
+    <span class="grey" data-clock>Toronto</span>
+    <nav aria-label="Elsewhere">
+      <a href="https://github.com/bennnto" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/vissarutp/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:ben.promkaew@icloud.com">Email</a>
+      <a href="resume.pdf" download>Resume</a>
+    </nav>
+  </footer>
   <script src="site.js"></script>
+  <script>
+  {
+    const buttons = document.querySelectorAll('[data-filter]'), items = document.querySelectorAll('#list li'), shown = document.getElementById('shown');
+    buttons.forEach(b => b.addEventListener('click', () => {
+      const g = b.dataset.filter; let n = 0;
+      buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
+      items.forEach(li => { const on = g === 'all' || li.dataset.group === g; li.hidden = !on; if (on) n++; });
+      shown.textContent = n;
+    }));
+  }
+  </script>
 </body>
 </html>
