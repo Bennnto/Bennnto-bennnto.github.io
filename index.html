@@ -22,13 +22,11 @@
     .ribbon { position: absolute; inset: 0; letter-spacing: 0; white-space: pre; pointer-events: none; }
     .ribbon div { position: absolute; visibility: hidden; }
     .ribbon div.on { visibility: visible; }
-    .side { position: absolute; left: var(--pad); top: 50%; }
     .hero h1 { position: absolute; left: var(--pad); right: var(--pad); bottom: clamp(18px, 2.6vw, 34px); font-family: var(--serif); font-weight: 400; font-size: clamp(50px, 7.4vw, 124px); line-height: .96; letter-spacing: -0.01em; }
     .hero h1 > span { display: block; overflow: hidden; }
     .hero h1 > span > span { display: inline-block; }
     .js .hero h1 > span > span { transform: translateY(105%); }
     .js .hero.in h1 > span > span { transform: none; transition: transform 1.4s var(--ease); }
-    @media (max-width: 760px) { .side { display: none; } }
 
     /* Statement */
     .statement { padding: clamp(110px, 13vw, 190px) var(--pad) 0; }
@@ -85,7 +83,6 @@
     <section class="hero" id="hero" aria-labelledby="name">
       <div class="ribbon" id="ribbon" aria-hidden="true"></div>
       <p class="sr">Aircraft and code are both systems that can't be wrong.</p>
-      <p class="side">Bangkok to Toronto</p>
       <h1 id="name"><span><span>Ben Vissarut</span></span></h1>
     </section>
 
